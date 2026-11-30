@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilag-værktøj — Privatlivspolitik</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px; margin: 0 auto; padding: 32px 20px; color: #242b3e; line-height: 1.6; }
+  h1 { font-size: 26px; } h2 { font-size: 18px; margin-top: 28px; }
+  .muted { color: #667; font-size: 14px; }
+  a { color: #f2762e; }
+  hr { border: 0; border-top: 1px solid #dde; margin: 40px 0; }
+</style>
+</head>
+<body>
+  <h1>Privatlivspolitik — Bilag-værktøj</h1>
+  <p class="muted">Senest opdateret: 2026-11-30 · <a href="#en">English version below</a></p>
+
+  <p>Denne politik beskriver, hvordan <strong>Bilag-værktøjet</strong> ("værktøjet") behandler
+  data. Værktøjet er et internt bogføringsværktøj for <strong>Innova:Dev v/Kasper Sonne Jensen</strong>.
+  Det bruges kun af virksomhedens ejer, til virksomhedens egne konti, og tilbydes ikke til andre.</p>
+
+  <h2>Dataansvarlig</h2>
+  <p>Innova:Dev v/Kasper Sonne Jensen<br>
+  <a href="mailto:kaspersjensen@gmail.com">kaspersjensen@gmail.com</a></p>
+
+  <h2>Formål</h2>
+  <p>Værktøjet finder bilag (kvitteringer og fakturaer) til virksomhedens banktransaktioner og
+  overfører dem til virksomhedens bogføringssystem, så bogføringen kan afstemmes mod banken.</p>
+
+  <h2>Hvilke data behandles</h2>
+  <ul>
+    <li><strong>Banktransaktioner</strong> fra virksomhedens egen konto: dato, beløb, valuta,
+    posteringstekst og modpart. Data hentes med <em>kun læseadgang</em> via
+    <a href="https://enablebanking.com">Enable Banking</a> (PSD2 kontoinformationstjeneste) efter
+    samtykke givet i banken. Værktøjet kan ikke flytte penge eller foretage betalinger.</li>
+    <li><strong>Kvitteringer og fakturaer</strong> fra ejerens egen e-mail (kun læseadgang) og fra
+    leverandørportaler, hvor virksomheden selv er kunde.</li>
+    <li><strong>Bogføringsdata</strong> i virksomhedens eget bogføringssystem (fx kassekladde og
+    bogførte posteringer), som værktøjet læser og opretter kladdeposteringer i.</li>
+  </ul>
+  <p>Data kan indeholde navne på leverandører og modparter, men værktøjet behandler ikke data om
+  andre kunders konti.</p>
+
+  <h2>Hvor data opbevares</h2>
+  <p>Værktøjet kører udelukkende på ejerens egen computer. Banktransaktioner og hentede bilag gemmes
+  lokalt på den computer. Der er ingen server, database eller cloud-tjeneste, som værktøjet selv
+  driver.</p>
+
+  <h2>Videregivelse</h2>
+  <p>Data deles ikke med andre end de tjenester, der er nødvendige for formålet:</p>
+  <ul>
+    <li>Enable Banking og banken (for at hente transaktionerne)</li>
+    <li>Virksomhedens bogføringssystem (bilag og kladdeposteringer)</li>
+    <li>Valgfrit: en AI-tjeneste, der aflæser totalbeløbet på et bilag, og en Slack-kanal til
+    påmindelser. Begge kan være slået fra.</li>
+  </ul>
+  <p>Data sælges aldrig og bruges ikke til markedsføring eller profilering.</p>
+
+  <h2>Opbevaringsperiode</h2>
+  <p>Bilag og transaktioner gemmes så længe bogføringsloven kræver det (som udgangspunkt 5 år fra
+  regnskabsårets udløb). Bankens samtykke gælder højst 90 dage ad gangen og kan til enhver tid
+  trækkes tilbage i banken eller hos Enable Banking.</p>
+
+  <h2>Dine rettigheder</h2>
+  <p>Hvis du mener, værktøjet behandler oplysninger om dig, kan du kontakte den dataansvarlige for
+  indsigt, berigtigelse eller sletning, i det omfang bogføringsloven tillader det. Du kan klage til
+  <a href="https://www.datatilsynet.dk">Datatilsynet</a>.</p>
+
+  <h2>Ændringer</h2>
+  <p>Ændringer offentliggøres på denne side med en ny dato.</p>
+
+  <hr id="en">
+
+  <h1>Privacy Policy — Bilag tool</h1>
+  <p class="muted">Last updated: 2026-11-30</p>
+
+  <p>The <strong>Bilag tool</strong> is an internal bookkeeping tool for
+  <strong>Innova:Dev v/Kasper Sonne Jensen</strong>. It is used only by the business owner, for the
+  business's own accounts, and is not offered to anyone else.</p>
+
+  <h2>Controller</h2>
+  <p>Innova:Dev v/Kasper Sonne Jensen ·
+  <a href="mailto:kaspersjensen@gmail.com">kaspersjensen@gmail.com</a></p>
+
+  <h2>Purpose and data</h2>
+  <p>The tool matches receipts and invoices to the business's bank transactions and transfers them to
+  the business's accounting system. It reads transaction data (date, amount, currency, text,
+  counterparty) from the business's own account with <em>read-only</em> access through Enable Banking
+  (PSD2 account information service), after consent given at the bank. It cannot move money or
+  initiate payments. It also reads receipts from the owner's own e-mail (read-only) and from supplier
+  portals where the business is a customer.</p>
+
+  <h2>Storage and sharing</h2>
+  <p>The tool runs only on the owner's own computer and stores data locally there. Data is shared only
+  with the services needed for the purpose: Enable Banking and the bank, the business's accounting
+  system, and optionally an AI service that reads the total amount on a receipt and a Slack channel
+  for reminders. Data is never sold or used for marketing or profiling.</p>
+
+  <h2>Retention and rights</h2>
+  <p>Records are kept as required by the Danish Bookkeeping Act (generally 5 years). Bank consent lasts
+  at most 90 days and can be revoked at any time at the bank or at Enable Banking. Contact the
+  controller for access, correction or deletion; complaints can be filed with the Danish Data
+  Protection Agency (Datatilsynet).</p>
+</body>
+</html>
