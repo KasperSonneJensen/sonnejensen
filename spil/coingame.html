@@ -70,7 +70,7 @@ button.rst.pz svg{background:linear-gradient(#9b86ff,#5b3fe0)}
 #pause .alt{margin-top:10px}
 #pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px;font:800 14px/1.2 Nunito,sans-serif;color:#6a6390}
 #pick .pk{width:auto;min-width:150px;min-height:0;padding:8px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:20px;background:#f3f0fb;border:2px solid #e4ddfb;font:800 15px/1.1 Nunito,sans-serif;color:#231d3d}
-#pick .pk img{width:clamp(64px,13vh,104px);height:clamp(64px,13vh,104px);border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffffff,#e4dcff);box-shadow:inset 0 -4px 0 #0001}
+#pick .pk svg.pt{width:clamp(72px,15vh,120px);height:clamp(72px,15vh,120px);border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffffff,#e4dcff);box-shadow:inset 0 -4px 0 #0001}
 #pick .pk.on{background:#fff6dc;border-color:#ffb02e;box-shadow:0 3px 0 #f0a020}
 .qr{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px;border-radius:16px;background:#f3f0fb;border:2px solid #e4ddfb}
 .qr svg{width:96px;height:96px;flex:none;border-radius:8px;background:#fff}
@@ -298,7 +298,129 @@ button:focus-visible{outline:3px solid #6c4cf5;outline-offset:3px}
 
 <div id="card" class="ov"><div class="panel">
   <div id="lifecard"></div>
-  <div id="pick"><span>Vælg din figur:</span><button class="pk" data-g="0" aria-pressed="false"><img alt=""><span>Langt brunt hår og briller</span></button><button class="pk" data-g="1" aria-pressed="false"><img alt=""><span>Langt sort hår</span></button></div>
+  <div id="pick"><span>Vælg din figur:</span><button class="pk" data-g="0" aria-pressed="false"><svg viewBox="36 32 168 168" class="pt" role="img" aria-label="Pige med langt bølget brunt hår og briller">
+<defs>
+ <radialGradient id="a0bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff4ea"/><stop offset=".55" stop-color="#f7d6e6"/><stop offset="1" stop-color="#c9b2f0"/></radialGradient>
+ <radialGradient id="a0sk" cx="46%" cy="40%" r="62%"><stop offset="0" stop-color="#ffe6d6"/><stop offset=".7" stop-color="#f6cdb2"/><stop offset="1" stop-color="#e8b294"/></radialGradient>
+ <linearGradient id="a0neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99c7e"/><stop offset=".45" stop-color="#f2c4a8"/></linearGradient>
+ <linearGradient id="a0hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3d22"/><stop offset=".5" stop-color="#5a3018"/><stop offset="1" stop-color="#3f200f"/></linearGradient>
+ <linearGradient id="a0hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5e34"/><stop offset=".45" stop-color="#7a4424"/><stop offset="1" stop-color="#55301a"/></linearGradient>
+ <linearGradient id="a0tee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8b6f4"/><stop offset="1" stop-color="#9f86e6"/></linearGradient>
+ <radialGradient id="a0iris" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#b9d98a"/><stop offset=".55" stop-color="#5d9a46"/><stop offset="1" stop-color="#2f5d2a"/></radialGradient>
+ <radialGradient id="a0bl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8fa3" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/></radialGradient>
+ <linearGradient id="a0lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2707f"/><stop offset="1" stop-color="#c94f62"/></linearGradient>
+ <clipPath id="a0c"><circle cx="120" cy="120" r="120"/></clipPath>
+</defs>
+<g clip-path="url(#a0c)">
+ <rect width="240" height="240" fill="url(#a0bg)"/>
+ <circle cx="40" cy="52" r="22" fill="#fff" opacity=".35"/><circle cx="204" cy="70" r="14" fill="#fff" opacity=".4"/><circle cx="196" cy="180" r="26" fill="#fff" opacity=".22"/><circle cx="30" cy="170" r="12" fill="#fff" opacity=".3"/>
+ <!-- hår bagtil -->
+ <path d="M60 112C52 58 86 30 122 30C162 30 190 60 182 114C178 142 194 160 186 190C180 212 198 224 192 244L48 244C42 224 58 210 54 190C48 162 64 142 60 112Z" fill="url(#a0hb)"/>
+ <!-- trøje -->
+ <path d="M22 244C26 212 64 196 100 194L140 194C176 196 214 212 218 244Z" fill="url(#a0tee)"/>
+ <path d="M98 194C104 210 136 210 142 194" fill="none" stroke="#8a70d6" stroke-width="3" stroke-linecap="round"/>
+ <!-- hals -->
+ <path d="M104 160L104 196C110 206 130 206 136 196L136 160Z" fill="url(#a0neck)"/>
+ <!-- ører -->
+ <ellipse cx="73" cy="124" rx="8" ry="12" fill="#efc0a2"/><ellipse cx="167" cy="124" rx="8" ry="12" fill="#efc0a2"/>
+ <!-- ansigt -->
+ <path d="M120 54C158 54 168 88 166 118C164 150 146 178 120 180C94 178 76 150 74 118C72 88 82 54 120 54Z" fill="url(#a0sk)"/>
+ <path d="M80 140C86 160 100 174 120 176C108 170 94 158 86 138Z" fill="#e3a98c" opacity=".35"/>
+ <!-- kinder og fregner -->
+ <ellipse cx="90" cy="142" rx="14" ry="9" fill="url(#a0bl)"/><ellipse cx="150" cy="142" rx="14" ry="9" fill="url(#a0bl)"/>
+ <g fill="#c98564" opacity=".7"><circle cx="86" cy="134" r="1.3"/><circle cx="92" cy="138" r="1.1"/><circle cx="97" cy="133" r="1.2"/><circle cx="83" cy="140" r="1"/><circle cx="154" cy="134" r="1.3"/><circle cx="148" cy="138" r="1.1"/><circle cx="143" cy="133" r="1.2"/><circle cx="157" cy="140" r="1"/></g>
+ <!-- øjenbryn -->
+ <path d="M86 100C92 94 104 93 112 97" fill="none" stroke="#6b3d22" stroke-width="3.6" stroke-linecap="round"/>
+ <path d="M154 100C148 94 136 93 128 97" fill="none" stroke="#6b3d22" stroke-width="3.6" stroke-linecap="round"/>
+ <!-- øjne -->
+ <g id="a0eye">
+  <ellipse cx="100" cy="119" rx="11.5" ry="10" fill="#fff"/>
+  <circle cx="101" cy="120" r="7.6" fill="url(#a0iris)"/>
+  <circle cx="101" cy="120" r="3.6" fill="#1d1a22"/>
+  <circle cx="104" cy="116" r="2.6" fill="#fff"/><circle cx="98" cy="123.5" r="1.1" fill="#fff" opacity=".85"/>
+  <path d="M88 117C92 107 110 106 113 116" fill="none" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/>
+  <path d="M89 114L85 110M92 110.5L89.5 106.5M96 108.6L95 104.6" stroke="#2a1a14" stroke-width="1.7" stroke-linecap="round"/>
+ </g>
+ <g>
+  <ellipse cx="140" cy="119" rx="11.5" ry="10" fill="#fff"/>
+  <circle cx="139" cy="120" r="7.6" fill="url(#a0iris)"/>
+  <circle cx="139" cy="120" r="3.6" fill="#1d1a22"/>
+  <circle cx="142" cy="116" r="2.6" fill="#fff"/><circle cx="136" cy="123.5" r="1.1" fill="#fff" opacity=".85"/>
+  <path d="M152 117C148 107 130 106 127 116" fill="none" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/>
+  <path d="M151 114L155 110M148 110.5L150.5 106.5M144 108.6L145 104.6" stroke="#2a1a14" stroke-width="1.7" stroke-linecap="round"/>
+ </g>
+ <!-- næse og mund -->
+ <path d="M117 136C116 142 119 145 123 144" fill="none" stroke="#d6967a" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M106 154C112 163 128 163 134 154C128 157 112 157 106 154Z" fill="url(#a0lip)"/>
+ <path d="M109 155.5C114 158 126 158 131 155.5" fill="none" stroke="#fff" stroke-width="2" opacity=".75" stroke-linecap="round"/>
+ <!-- briller -->
+ <g fill="none" stroke="#6a3d8f" stroke-width="3.6"><circle cx="100" cy="119" r="17"/><circle cx="140" cy="119" r="17"/><path d="M117 117C119 114 121 114 123 117"/><path d="M83 116L72 112M157 116L168 112"/></g>
+ <g fill="#fff" opacity=".35"><path d="M88 108C92 104 98 103 102 104L91 118Z"/><path d="M128 108C132 104 138 103 142 104L131 118Z"/></g>
+ <!-- hår foran: sideskilning og bølgede lokker -->
+ <path d="M74 112C70 72 96 46 128 46C154 46 172 64 170 96C160 78 140 70 118 74C100 78 86 92 80 116Z" fill="url(#a0hf)"/>
+ <path d="M128 46C146 50 160 60 168 78C162 88 158 100 160 116C150 96 140 84 122 76C136 68 136 56 128 46Z" fill="#6a3a1f"/>
+ <path transform="translate(-4 0)" d="M77 110C66 140 82 156 70 180C62 200 78 214 70 238L90 238C96 214 82 198 90 178C98 156 84 138 88 112Z" fill="url(#a0hf)"/>
+ <path transform="translate(4 0)" d="M163 110C174 140 158 156 170 180C178 200 162 214 170 238L150 238C144 214 158 198 150 178C142 156 156 138 152 112Z" fill="url(#a0hf)"/>
+ <g fill="none" stroke="#c48a5a" stroke-width="2.4" stroke-linecap="round" opacity=".7"><path d="M98 60C110 54 126 52 140 56"/><path d="M80 130C76 148 84 160 78 176"/><path d="M160 130C164 148 156 160 162 176"/><path d="M82 194C78 206 84 216 80 228"/><path d="M158 194C162 206 156 216 160 228"/></g>
+</g>
+</svg><span>Langt brunt hår og briller</span></button><button class="pk" data-g="1" aria-pressed="false"><svg viewBox="36 32 168 168" class="pt" role="img" aria-label="Pige med langt glat sort hår">
+<defs>
+ <radialGradient id="b1bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#f3fff9"/><stop offset=".55" stop-color="#c9f0e4"/><stop offset="1" stop-color="#8fcfe0"/></radialGradient>
+ <radialGradient id="b1sk" cx="46%" cy="40%" r="62%"><stop offset="0" stop-color="#fbdcbc"/><stop offset=".7" stop-color="#efc398"/><stop offset="1" stop-color="#dfa97c"/></radialGradient>
+ <linearGradient id="b1neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9a70"/><stop offset=".45" stop-color="#ecbf94"/></linearGradient>
+ <linearGradient id="b1hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2433"/><stop offset=".5" stop-color="#16121c"/><stop offset="1" stop-color="#0b090f"/></linearGradient>
+ <linearGradient id="b1hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3346"/><stop offset=".45" stop-color="#1c1724"/><stop offset="1" stop-color="#0e0b13"/></linearGradient>
+ <linearGradient id="b1tee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e6d6"/><stop offset="1" stop-color="#6cc6b0"/></linearGradient>
+ <radialGradient id="b1iris" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#8a5a3a"/><stop offset=".6" stop-color="#4a2c1a"/><stop offset="1" stop-color="#24150c"/></radialGradient>
+ <radialGradient id="b1bl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8f9c" stop-opacity=".5"/><stop offset="1" stop-color="#ff8f9c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="b1lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e87f88"/><stop offset="1" stop-color="#cf5a68"/></linearGradient>
+ <linearGradient id="b1shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#cfd8ff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <clipPath id="b1c"><circle cx="120" cy="120" r="120"/></clipPath>
+ <clipPath id="b1eL"><path d="M85 117C92 108 106 109 113 120C104 127 92 126 85 117Z"/></clipPath>
+ <clipPath id="b1eR"><path d="M155 117C148 108 134 109 127 120C136 127 148 126 155 117Z"/></clipPath>
+</defs>
+<g clip-path="url(#b1c)">
+ <rect width="240" height="240" fill="url(#b1bg)"/>
+ <circle cx="36" cy="62" r="18" fill="#fff" opacity=".4"/><circle cx="206" cy="58" r="22" fill="#fff" opacity=".3"/><circle cx="200" cy="176" r="14" fill="#fff" opacity=".35"/><circle cx="34" cy="186" r="24" fill="#fff" opacity=".2"/>
+ <!-- langt glat hår bagtil -->
+ <path d="M62 112C56 58 88 32 120 32C152 32 184 58 178 112L186 244L54 244Z" fill="url(#b1hb)"/>
+ <!-- trøje -->
+ <path d="M22 244C26 212 64 196 100 194L140 194C176 196 214 212 218 244Z" fill="url(#b1tee)"/>
+ <path d="M98 194C104 210 136 210 142 194" fill="none" stroke="#4fae98" stroke-width="3" stroke-linecap="round"/>
+ <!-- hals -->
+ <path d="M105 160L105 196C111 206 129 206 135 196L135 160Z" fill="url(#b1neck)"/>
+ <!-- ansigt (lidt rundere) -->
+ <path d="M120 56C158 56 167 88 166 118C165 150 147 176 120 178C93 176 75 150 74 118C73 88 82 56 120 56Z" fill="url(#b1sk)"/>
+ <path d="M80 140C86 160 100 172 120 174C108 168 94 156 86 138Z" fill="#d79e74" opacity=".35"/>
+ <ellipse cx="90" cy="140" rx="14" ry="9" fill="url(#b1bl)"/><ellipse cx="150" cy="140" rx="14" ry="9" fill="url(#b1bl)"/>
+ <!-- lige, tynde øjenbryn -->
+ <path d="M87 103C94 100 104 100 112 102" fill="none" stroke="#1c1724" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M153 103C146 100 136 100 128 102" fill="none" stroke="#1c1724" stroke-width="2.6" stroke-linecap="round"/>
+ <!-- mandelformede øjne med enkelt øjenlåg og let opadvendte yderkroge -->
+ <path d="M85 117C92 108 106 109 113 120C104 127 92 126 85 117Z" fill="#fff"/>
+ <g clip-path="url(#b1eL)"><circle cx="100" cy="118.5" r="7.2" fill="url(#b1iris)"/><circle cx="100" cy="118.5" r="3.4" fill="#120d10"/><circle cx="103" cy="115.5" r="2.2" fill="#fff"/><circle cx="97.5" cy="121.5" r=".9" fill="#fff" opacity=".8"/></g>
+ <path d="M83 115.5C91 106.5 106 107.5 114 120" fill="none" stroke="#1a1218" stroke-width="3.2" stroke-linecap="round"/>
+ <path d="M84.5 115.5L80.5 112.5" stroke="#1a1218" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M155 117C148 108 134 109 127 120C136 127 148 126 155 117Z" fill="#fff"/>
+ <g clip-path="url(#b1eR)"><circle cx="140" cy="118.5" r="7.2" fill="url(#b1iris)"/><circle cx="140" cy="118.5" r="3.4" fill="#120d10"/><circle cx="143" cy="115.5" r="2.2" fill="#fff"/><circle cx="137.5" cy="121.5" r=".9" fill="#fff" opacity=".8"/></g>
+ <path d="M157 115.5C149 106.5 134 107.5 126 120" fill="none" stroke="#1a1218" stroke-width="3.2" stroke-linecap="round"/>
+ <path d="M155.5 115.5L159.5 112.5" stroke="#1a1218" stroke-width="2.4" stroke-linecap="round"/>
+ <!-- lille næse og smil -->
+ <path d="M117 137C117 141 120 143 123 142" fill="none" stroke="#cf9068" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M107 153C113 161 127 161 133 153C127 156 113 156 107 153Z" fill="url(#b1lip)"/>
+ <path d="M110 154.5C115 157 125 157 130 154.5" fill="none" stroke="#fff" stroke-width="1.8" opacity=".75" stroke-linecap="round"/>
+ <!-- lige pandehår -->
+ <path d="M72 108C70 66 94 44 120 44C146 44 170 66 168 108C162 102 158 98 150 99C140 100 130 97 120 98C110 97 100 100 90 99C82 98 78 102 72 108Z" fill="url(#b1hf)"/>
+ <path d="M90 99L92 92M104 98L105 90M118 98L118 89M132 98L131 90M146 99L144 92" stroke="#0e0b13" stroke-width="1.6" opacity=".6"/>
+ <!-- glat hår foran skuldrene -->
+ <path d="M72 104C68 140 74 190 70 244L92 244C94 190 88 140 88 110Z" fill="url(#b1hf)"/>
+ <path d="M168 104C172 140 166 190 170 244L148 244C146 190 152 140 152 110Z" fill="url(#b1hf)"/>
+ <!-- glans -->
+ <path d="M80 70C92 52 148 52 160 70" fill="none" stroke="url(#b1shine)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M78 150C78 180 80 210 78 236" fill="none" stroke="#5d5470" stroke-width="2" opacity=".5"/>
+ <path d="M162 150C162 180 160 210 162 236" fill="none" stroke="#5d5470" stroke-width="2" opacity=".5"/>
+</g>
+</svg><span>Langt sort hår</span></button></div>
   <button class="go" id="btnStart">Start livet</button>
 </div></div>
 
@@ -1044,7 +1166,6 @@ addEventListener('keydown',e=>{
 if(!window.THREE){$('menu').querySelector('.mbody').insertAdjacentHTML('beforeend','<p class="small" style="color:#c22a3a">3D-motoren kunne ikke hentes. Tjek internetforbindelsen og genindlæs siden.</p>')}
 else{
   R3=make3D();
-  try{const pts=R3.portraits();document.querySelectorAll('#pick .pk img').forEach((im,i)=>{im.src=pts[i]})}catch(e){}
   addEventListener('resize',()=>R3.resize());R3.resize();
   reset('poor');
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(state==='menu')R3.rebuild()});
