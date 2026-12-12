@@ -68,6 +68,15 @@ button.rst:focus-visible{outline:3px solid #6c4cf5;outline-offset:2px}
 button.rst.pz svg{background:linear-gradient(#9b86ff,#5b3fe0)}
 #pause .panel{max-width:440px;text-align:center}
 #pause .alt{margin-top:10px}
+#pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px;font:800 14px/1.2 Nunito,sans-serif;color:#6a6390}
+#pick .pk{width:auto;min-height:40px;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:8px;border-radius:999px;background:#f3f0fb;border:2px solid #e4ddfb;font:800 15px/1.1 Nunito,sans-serif;color:#231d3d}
+#pick .pk i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 0 #0004}
+#pick .pk.on{background:#fff6dc;border-color:#ffb02e;box-shadow:0 3px 0 #f0a020}
+.qr{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px;border-radius:16px;background:#f3f0fb;border:2px solid #e4ddfb}
+.qr svg{width:96px;height:96px;flex:none;border-radius:8px;background:#fff}
+.qr b{display:block;font:800 16px/1.2 'Baloo 2',sans-serif;color:#231d3d}
+.qr span{display:block;font:700 13px/1.35 Nunito,sans-serif;color:#6a6390;word-break:break-all}
+@media (max-height:620px){.qr svg{width:72px;height:72px}.qr{margin-top:8px;padding:6px}}
 #tl .me{position:absolute;left:-3px;width:20px;height:20px;margin-bottom:-10px;border-radius:50%;background:#231d3d;border:3px solid #fff;box-shadow:0 2px 8px #0005}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -266,12 +275,14 @@ button:focus-visible{outline:3px solid #6c4cf5;outline-offset:3px}
   <div class="legend"><span><svg><use href="#iCoin"/></svg>Mønter</span><span><svg><use href="#iBook"/></svg>Bøger</span><span><svg><use href="#iHeart"/></svg>Hjerter</span><span><svg><use href="#iBill"/></svg><em>Undgå regninger</em></span></div>
   <div class="keys"><span>Styr: <kbd>←</kbd><kbd>→</kbd> eller <kbd>A</kbd><kbd>D</kbd></span><span>Vælg: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span><span>Videre: <kbd>Enter</kbd></span></div>
   <button class="go" id="btnDraw">Træk dit livskort</button>
+  <div class="qr"><svg viewBox="0 0 31 31" shape-rendering="crispEdges" role="img" aria-label="QR-kode til sonnejensen.net/spil/coingame.html"><rect width="31" height="31" fill="#fff"/><path d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM17 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM29 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM29 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM29 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1z" fill="#231d3d"/></svg><div><b>Spil på din egen enhed</b><span>Scan koden, eller gå til<br>sonnejensen.net/spil/coingame.html</span></div></div>
   <p class="small" style="margin:10px 0 0">Prototype · Projektuge: Fremtidens samfund – social ulighed</p>
   </div>
 </div></div>
 
 <div id="card" class="ov"><div class="panel">
   <div id="lifecard"></div>
+  <div id="pick"><span>Vælg din figur:</span><button class="pk" data-g="0" aria-pressed="false"><i style="background:#5b3420"></i>Langt brunt hår og briller</button><button class="pk" data-g="1" aria-pressed="false"><i style="background:#141118"></i>Langt sort hår</button></div>
   <button class="go" id="btnStart">Start livet</button>
 </div></div>
 
@@ -390,7 +401,7 @@ const rowY=[0];{let y=0;for(let k=1;k<=ROWS;k++){y-=segGap(Math.floor((k-1)/SEG)
 const TOP=rowY[ROWS];
 const cpY=c=>rowY[c*SEG];
 const REACH=148; /* sikker vandret kant-til-kant-afstand selv med laveste fart og hop */
-let H=700,R3=null;
+let H=700,R3=null,girl=(()=>{try{const v=localStorage.getItem('mst-girl');if(v==='0'||v==='1')return +v}catch(e){}return Math.random()<.5?0:1})();
 let state='menu',bg='poor',stats={},shown={},plats=[],items=[],floats=[],choices=[],cpReached=0,bvCache={};
 const pl={x:W/2,y:0,vx:0,vy:0,squash:0,face:1};
 let camY=-700,input={l:0,r:0},touches=new Map();
@@ -446,7 +457,7 @@ function reset(newBg){
   for(const f of floats)f.el&&f.el.remove();floats=[];
   build();
   const start=bg==='rich'?plats.find(p=>p.pillar):plats[0];
-  pl.x=W/2;pl.y=start.y;pl.vx=0;pl.vy=-jumpV();
+  pl.x=W/2;pl.y=start.y;pl.vx=0;pl.vy=0;pl.squash=0;
   camY=Math.min(pl.y-H*.62,-H+70);
   renderBars();
 }
@@ -737,93 +748,92 @@ function make3D(){
   sign2050.position.set(0,-TOP+190,-60);scene.add(sign2050);
 
   /* --- spiller --- */
-  function makePlayer(rich){
+  function makePlayer(rich,girl){
     const g=new T3.Group(),body=new T3.Group();g.add(body);
     const L=(pts,m,seg=28)=>new T3.Mesh(new T3.LatheGeometry(pts.map(p=>new T3.Vector2(p[0],p[1])),seg),m);
     const caps=(r,len,m,seg=20)=>{const p=[];for(let i=0;i<=8;i++){const a=-Math.PI/2+i/8*Math.PI/2;p.push([Math.cos(a)*r,-len/2+Math.sin(a)*r])}for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;p.push([Math.cos(a)*r,len/2+Math.sin(a)*r])}p[0][0]=.01;p[p.length-1][0]=.01;return L(p,m,seg)};
-    const sc=(m,x,y,z)=>{m.scale.set(x,y,z);return m};
-    const at=(m,x,y,z)=>{m.position.set(x,y,z);return m},rx=(m,a)=>{m.rotation.x=a;return m};
-    const skin=std(0xf0c19c,{roughness:.55}),blush=std(0xff9c9c,{roughness:.9,transparent:true,opacity:.5});
+    const sc=(m,x,y,z)=>{m.scale.set(x,y,z);return m},at=(m,x,y,z)=>{m.position.set(x,y,z);return m},rx=(m,a)=>{m.rotation.x=a;return m},rz=(m,a)=>{m.rotation.z=a;return m};
+    const SP=(r,m,w=16,h=12)=>new T3.Mesh(new T3.SphereGeometry(r,w,h),m),BX=(a,b,c,m)=>new T3.Mesh(new T3.BoxGeometry(a,b,c),m);
+    const asian=girl===1;
+    const skin=std(asian?0xf1caa2:0xf4c8a8,{roughness:.55}),blush=std(0xff8fa3,{roughness:.9,transparent:true,opacity:.45});
     const white=std(0xffffff,{roughness:.3}),ink=std(0x1b1626,{roughness:.25});
-    /* farver */
-    const C=rich?{pants:0x262a38,shoe:0x121216,top:0x2f3654,hair:0x3b2416,hand:0xf0c19c}
-                :{pants:0x35588c,shoe:0x6b4123,top:0x55606e,hair:0x2a1c12,hand:0xd9ad52};
-    const mPants=std(C.pants,{roughness:.75}),mShoe=std(C.shoe,{roughness:rich?.18:.6,metalness:rich?.35:0}),mTop=std(C.top,{roughness:rich?.45:.8}),mHand=rich?skin:std(C.hand,{roughness:.8});
-    /* ben med hofteled, så de kan svinge */
-    const legs=[];for(const s of[-1,1]){const p=new T3.Group();p.position.set(s*5.4,22,0);
-      p.add(at(caps(4.5,12,mPants),0,-8,0));
-      if(!rich)p.add(at(L([[.01,0],[5.2,0],[5.2,3.2],[.01,3.2]],std(0x2c4a78,{roughness:.8}),16),0,-15,0)); /* opsmøg på jeans */
-      const sh=at(sc(new T3.Mesh(new T3.SphereGeometry(5.4,18,12),mShoe),1,.7,1.65),0,-19,2.6);p.add(sh);
-      p.add(at(new T3.Mesh(new T3.BoxGeometry(9.6,1.4,14.5),std(rich?0x0a0a0c:0x3a2412,{roughness:.9})),0,-22.3,2.6));
-      if(!rich)p.add(at(sc(new T3.Mesh(new T3.SphereGeometry(4,14,10),std(0x9a6a3a,{roughness:.5})),1,.65,1),0,-19.4,8.6)); /* stålkappe */
+    const hairM=std(asian?0x141118:0x5b3420,{roughness:.38,metalness:.05});
+    const C=rich?{legs:0x2a2a38,shoe:0x15131a,top:0x23305f,hand:null}:{legs:0x35588c,shoe:0x6b4123,top:0x6f7a8a,hand:0xd9ad52};
+    const mLegs=std(C.legs,{roughness:rich?.5:.75}),mShoe=std(C.shoe,{roughness:rich?.15:.6,metalness:rich?.35:0}),mTop=std(C.top,{roughness:rich?.42:.85}),mHand=rich?skin:std(C.hand,{roughness:.8});
+    /* ben */
+    const legs=[];for(const s of[-1,1]){const p=new T3.Group();p.position.set(s*4.8,22,0);
+      p.add(at(caps(rich?3.7:4.3,12,mLegs),0,-8,0));
+      if(!rich)p.add(at(L([[.01,0],[5,0],[5,3],[.01,3]],std(0x2c4a78,{roughness:.8}),16),0,-15,0));
+      if(rich){p.add(at(sc(SP(4.4,mShoe,18,12),1,.62,1.55),0,-19.2,2.2));p.add(at(BX(2,3.4,2,mShoe),0,-20.6,-3.4));p.add(at(BX(7,1,1.2,mShoe),0,-17.6,5))}
+      else{p.add(at(sc(SP(5.2,mShoe,18,12),1,.72,1.6),0,-19,2.4));p.add(at(BX(9.4,1.4,14,std(0x3a2412,{roughness:.9})),0,-22.3,2.4));p.add(at(sc(SP(3.8,std(0x9a6a3a,{roughness:.5}),14,10),1,.65,1),0,-19.4,8.2))}
       body.add(p);legs.push(p)}
-    /* krop: drejet profil med talje og skuldre */
-    const torso=L([[.01,20],[9.6,20],[10.4,24],[10.9,31],[11.6,38],[11.4,42],[9.6,45.5],[5.2,47.6],[3.4,48.2],[.01,48.2]],mTop,32);body.add(torso);
-    body.add(at(new T3.Mesh(new T3.CylinderGeometry(3.6,3.9,5,16),skin),0,49.5,0));
-    const arms=[];
+    /* krop med talje */
+    body.add(L([[.01,21],[9.2,21],[9.6,24],[8.8,29.5],[9.4,34],[10.6,39],[10.8,42.5],[9,45.6],[5,47.7],[3.1,48.2],[.01,48.2]],mTop,32));
+    body.add(at(new T3.Mesh(new T3.CylinderGeometry(3.3,3.6,5,16),skin),0,49.5,0));
     if(rich){
-      /* jakkesæt: revers, skjorte, slips, lommetørklæde, knapper */
-      const shirt=new T3.Shape();shirt.moveTo(-4.6,0);shirt.lineTo(4.6,0);shirt.lineTo(0,-13);shirt.lineTo(-4.6,0);
-      body.add(at(new T3.Mesh(new T3.ShapeGeometry(shirt),white),0,47.4,9.7));
-      for(const s of[-1,1]){const lap=new T3.Shape();lap.moveTo(0,0);lap.lineTo(s*5.6,0);lap.lineTo(s*1.2,-15);lap.lineTo(0,-13.5);
-        const m=new T3.Mesh(new T3.ExtrudeGeometry(lap,{depth:1,bevelEnabled:false}),std(0x252b45,{roughness:.35}));m.position.set(0,47.6,9.4);m.rotation.y=s*-.12;body.add(m);
-        const col=at(sc(new T3.Mesh(new T3.SphereGeometry(2.4,10,8),white),1.3,.7,.6),s*2.8,47.6,8.6);body.add(col)}
-      const tie=new T3.Shape();tie.moveTo(-1.5,0);tie.lineTo(1.5,0);tie.lineTo(2.6,-12);tie.lineTo(0,-15);tie.lineTo(-2.6,-12);tie.lineTo(-1.5,0);
-      body.add(at(new T3.Mesh(new T3.ExtrudeGeometry(tie,{depth:1.2,bevelEnabled:true,bevelSize:.4,bevelThickness:.4,bevelSegments:2}),std(0xc8102e,{roughness:.35})),0,45.2,10.2));
-      body.add(at(sc(new T3.Mesh(new T3.SphereGeometry(1.9,12,8),std(0xa80d26,{roughness:.35})),1.1,.9,.8),0,46,11.2));
-      const pk=new T3.Shape();pk.moveTo(-2.4,0);pk.lineTo(2.4,0);pk.lineTo(.6,3.4);pk.lineTo(-.4,2.2);pk.lineTo(-1.6,3.6);pk.lineTo(-2.4,0);
-      const pkm=at(new T3.Mesh(new T3.ShapeGeometry(pk),std(0xff8cc6,{side:T3.DoubleSide})),-6.6,39.6,10.6);pkm.rotation.y=-.35;body.add(pkm);
-      for(const y of[29,34]){const b=at(new T3.Mesh(new T3.SphereGeometry(1.05,10,8),std(0xe9c35a,{metalness:.9,roughness:.2})),1.8,y,10.9);body.add(b)}
-      body.add(rx(at(new T3.Mesh(new T3.TorusGeometry(10.1,.9,8,32),std(0x1b1f33,{roughness:.6})),0,21.5,0),Math.PI/2));
+      /* blazer, bluse, perlekæde, nederdel, håndtaske */
+      const bl=new T3.Shape();bl.moveTo(-4.4,0);bl.lineTo(4.4,0);bl.lineTo(0,-12);bl.lineTo(-4.4,0);
+      body.add(at(new T3.Mesh(new T3.ShapeGeometry(bl),white),0,47.4,9.3));
+      for(const s of[-1,1]){const lap=new T3.Shape();lap.moveTo(0,0);lap.lineTo(s*5.2,0);lap.lineTo(s*1,-14);lap.lineTo(0,-12.5);
+        const m=new T3.Mesh(new T3.ExtrudeGeometry(lap,{depth:1,bevelEnabled:false}),std(0x1a254d,{roughness:.35}));m.position.set(0,47.6,9);m.rotation.y=s*-.12;body.add(m)}
+      for(let i=0;i<9;i++){const a=-.9+i/8*1.8;body.add(at(SP(.75,std(0xfdf8ef,{roughness:.15,metalness:.2}),8,6),Math.sin(a)*3.4,47.3-Math.cos(a)*2.4,9.6))}
+      const pk=new T3.Shape();pk.moveTo(-2.2,0);pk.lineTo(2.2,0);pk.lineTo(.6,3.2);pk.lineTo(-.4,2);pk.lineTo(-1.5,3.3);pk.lineTo(-2.2,0);
+      const pkm=at(new T3.Mesh(new T3.ShapeGeometry(pk),std(0xff8cc6,{side:T3.DoubleSide})),-6.2,39.4,10.2);pkm.rotation.y=-.35;body.add(pkm);
+      for(const y of[30,34.5])body.add(at(SP(1,std(0xe9c35a,{metalness:.9,roughness:.2}),10,8),1.6,y,9.6));
+      body.add(L([[.01,11.8],[13.2,11.8],[13.6,12.5],[11.6,19],[9.8,24.5],[.01,24.5]],std(0x3b3f5c,{roughness:.6}),24));
     }else{
-      /* refleksvest, værktøjsbælte, hammer */
-      const vest=L([[.01,22.5],[10.9,22.5],[11.5,26],[11.9,33],[12.3,39],[11.8,42.6],[9.8,45],[.01,45]],std(0xff5e00,{roughness:.5}),32);body.add(vest);
+      /* hættetrøje, refleksvest, værktøjsbælte */
+      body.add(L([[.01,22.5],[10,22.5],[10.5,26],[10.4,30],[11.2,34],[11.9,39],[11.5,42.6],[9.6,45],[.01,45]],std(0xff5e00,{roughness:.5}),32));
       const ref=std(0xdfe6f0,{metalness:.6,roughness:.25,emissive:0x8090a8,emissiveIntensity:.25});
-      for(const y of[28,34]){body.add(at(new T3.Mesh(new T3.CylinderGeometry(12.2,12,2.2,32,1,true),ref),0,y,0))}
-      for(const s of[-1,1]){const st=at(new T3.Mesh(new T3.BoxGeometry(2.2,13,1),ref),s*4.4,39,10.6);st.rotation.z=s*.12;body.add(st)}
-      body.add(rx(at(new T3.Mesh(new T3.TorusGeometry(10.4,1.6,10,32),std(0x6b4423,{roughness:.6})),0,21.8,0),Math.PI/2));
-      body.add(at(new T3.Mesh(new T3.BoxGeometry(3.6,3,1),std(0xc9a64a,{metalness:.8,roughness:.3})),0,21.8,11.6));
-      for(const s of[-1,1]){body.add(at(new T3.Mesh(new T3.BoxGeometry(5.5,6.5,4),std(0x7d5430,{roughness:.7})),s*8.6,19.5,6.8))}
-      const ham=new T3.Group();ham.add(at(new T3.Mesh(new T3.CylinderGeometry(.9,.9,11,8),std(0xc98a4a)),0,-3,0));ham.add(at(new T3.Mesh(new T3.BoxGeometry(6,2.4,2.4),std(0x9aa3ad,{metalness:.8,roughness:.3})),1.2,3,0));
-      ham.position.set(11.2,19,1.5);ham.rotation.z=.25;body.add(ham);
+      for(const y of[28,34])body.add(at(new T3.Mesh(new T3.CylinderGeometry(y>30?11.6:10.9,y>30?11.4:10.6,2.2,32,1,true),ref),0,y,0));
+      for(const s of[-1,1])body.add(rz(at(BX(2,13,1,ref),s*4.2,39,10.2),s*.12));
+      body.add(rx(at(new T3.Mesh(new T3.TorusGeometry(9.8,1.5,10,32),std(0x6b4423,{roughness:.6})),0,22,0),Math.PI/2));
+      body.add(at(BX(3.4,2.8,1,std(0xc9a64a,{metalness:.8,roughness:.3})),0,22,10.9));
+      for(const s of[-1,1])body.add(at(BX(5,6,3.6,std(0x7d5430,{roughness:.7})),s*8.2,19.8,6.4));
+      const hood=sc(new T3.Mesh(new T3.TorusGeometry(5.6,2.4,10,20),mTop),1,1,.8);rx(hood,Math.PI/2.3);hood.position.set(0,47.5,-3);body.add(hood);
     }
-    /* arme med skulderled */
-    for(const s of[-1,1]){const p=new T3.Group();p.position.set(s*12.4,43.5,0);
-      p.add(at(caps(3.7,9,mTop),0,-5.5,0));
-      if(rich){p.add(at(new T3.Mesh(new T3.CylinderGeometry(3.5,3.5,1.8,14),white),0,-13,0));p.add(rx(at(new T3.Mesh(new T3.TorusGeometry(3.3,.55,6,16),std(0xe9c35a,{metalness:.95,roughness:.2})),0,-13.6,0),Math.PI/2))}
-      else{p.add(at(caps(3.3,6,skin),0,-12,0))}
-      p.add(at(sc(new T3.Mesh(new T3.SphereGeometry(3.9,14,10),mHand),1,1.05,1),0,-17,0));
+    /* arme */
+    const arms=[];for(const s of[-1,1]){const p=new T3.Group();p.position.set(s*11.6,43.5,0);
+      p.add(at(caps(3.3,9,mTop),0,-5.5,0));
+      if(rich){p.add(at(new T3.Mesh(new T3.CylinderGeometry(3.1,3.1,1.6,14),white),0,-12.8,0));p.add(at(caps(2.7,3,skin),0,-14.5,0));p.add(rx(at(new T3.Mesh(new T3.TorusGeometry(2.9,.5,6,16),std(0xe9c35a,{metalness:.95,roughness:.2})),0,-14.3,0),Math.PI/2))}
+      else{p.add(at(caps(3.1,5,mTop),0,-11.5,0))}
+      p.add(at(sc(SP(3.5,mHand,14,10),1,1.05,1),0,-17.4,0));
       body.add(p);arms.push(p)}
-    if(rich){const bc=new T3.Group();bc.add(at(new T3.Mesh(new T3.BoxGeometry(17,12,5),std(0x6a3b1e,{roughness:.45})),0,-6,0));
-      bc.add(at(new T3.Mesh(new T3.TorusGeometry(3,.8,8,16,Math.PI),std(0x3c2210,{roughness:.4})),0,.5,0));
-      for(const x of[-4.5,4.5])bc.add(at(new T3.Mesh(new T3.BoxGeometry(2.2,1.6,.6),std(0xe9c35a,{metalness:.9,roughness:.2})),x,-1.6,2.7));
-      bc.position.set(0,-20,1);arms[1].add(bc)}
+    if(rich){const bag=new T3.Group();const bm=std(0xf29bb8,{roughness:.4});
+      bag.add(at(sc(SP(6,bm,18,12),1.25,.9,.55),0,-7,0));bag.add(rx(at(new T3.Mesh(new T3.TorusGeometry(3.4,.6,8,18,Math.PI),std(0xc9a64a,{metalness:.9,roughness:.2})),0,-1.5,0),0));
+      bag.add(at(BX(2.4,1.6,.8,std(0xe9c35a,{metalness:.9,roughness:.2})),0,-5,3.2));bag.position.set(0,-19,1);arms[1].add(bag)}
+    else{const ham=new T3.Group();ham.add(at(new T3.Mesh(new T3.CylinderGeometry(.9,.9,11,8),std(0xc98a4a)),0,-3,0));ham.add(at(BX(6,2.4,2.4,std(0x9aa3ad,{metalness:.8,roughness:.3})),1.2,3,0));ham.position.set(10.8,19.5,1.5);ham.rotation.z=.25;body.add(ham)}
     /* hoved */
-    const head=new T3.Group();head.position.y=63;body.add(head);
-    head.add(sc(new T3.Mesh(new T3.SphereGeometry(12.6,32,24),skin),1,.97,.98));
-    for(const s of[-1,1]){head.add(at(sc(new T3.Mesh(new T3.SphereGeometry(3,12,10),skin),.55,1,.8),s*12.2,-.5,0));
-      head.add(at(new T3.Mesh(new T3.SphereGeometry(2.4,10,8),blush),s*6.6,-3.6,10))}
-    head.add(at(sc(new T3.Mesh(new T3.SphereGeometry(1.9,12,10),std(0xe8a985,{roughness:.6})),1,.85,1),0,-1.2,12.4));
-    const eyes=[];for(const s of[-1,1]){const e=new T3.Group();e.position.set(s*4.7,1.2,10.8);
-      e.add(sc(new T3.Mesh(new T3.SphereGeometry(3.1,16,12),white),1,1.2,.55));
-      e.add(at(sc(new T3.Mesh(new T3.SphereGeometry(2.1,14,10),std(rich?0x3d6fb5:0x6b4a2a,{roughness:.2})),1,1.1,.5),0,-.3,1));
-      e.add(at(sc(new T3.Mesh(new T3.SphereGeometry(1.15,10,8),ink),1,1.1,.5),0,-.3,1.6));
-      e.add(at(new T3.Mesh(new T3.SphereGeometry(.5,8,6),std(0xffffff,{emissive:0xffffff})),.6,.5,2));
+    const head=new T3.Group();head.position.y=62.5;body.add(head);
+    head.add(sc(SP(12.4,skin,32,24),1,.98,.98));
+    for(const s of[-1,1]){head.add(at(sc(SP(2.8,skin,12,10),.55,1,.8),s*12,-.8,0));head.add(at(SP(2.3,blush,10,8),s*6.8,-3.8,9.9))}
+    head.add(at(sc(SP(1.5,std(0xe9a888,{roughness:.6}),12,10),1,.85,1),0,-1.6,12.3));
+    const eyes=[];for(const s of[-1,1]){const e=new T3.Group();e.position.set(s*4.7,1,10.7);
+      e.add(sc(SP(3.1,white,16,12),asian?1.08:1,asian?.86:1.2,.55));
+      e.add(at(sc(SP(2.1,std(asian?0x2b1a12:0x4f7a3a,{roughness:.2}),14,10),1,asian?.95:1.1,.5),0,-.3,1));
+      e.add(at(sc(SP(1.15,ink,10,8),1,1.1,.5),0,-.3,1.6));
+      e.add(at(SP(.5,std(0xffffff,{emissive:0xffffff}),8,6),.6,.4,2));
+      const lash=rz(at(BX(2.6,.7,.8,ink),s*2.2,asian?2.1:2.9,1.2),s*-.35);e.add(lash);
+      if(asian)e.rotation.z=s*.12;
       head.add(e);eyes.push(e);
-      const br=at(new T3.Mesh(new T3.BoxGeometry(3.8,.9,1),std(C.hair,{roughness:.6})),s*4.7,6.2,10.7);br.rotation.z=s*(rich?-.18:.12);head.add(br)}
-    const smile=at(new T3.Mesh(new T3.TorusGeometry(3,.7,8,20,Math.PI),std(0x7a2b2b)),0,-4.4,11.4);smile.rotation.z=Math.PI;head.add(smile);
-    const frown=at(new T3.Mesh(new T3.TorusGeometry(2.4,.65,8,20,Math.PI),std(0x7a2b2b)),0,-6.6,11.3);head.add(frown);
-    if(rich){const hm=std(C.hair,{roughness:.32,metalness:.1});
-      head.add(at(new T3.Mesh(new T3.SphereGeometry(13.2,28,14,0,TAU,0,Math.PI*.4),hm),0,.6,-.6));
-      head.add(at(sc(new T3.Mesh(new T3.SphereGeometry(6.5,16,10),hm),1.7,.55,1.2),-3,9.6,5.6));
-      head.add(at(sc(new T3.Mesh(new T3.SphereGeometry(4.5,14,10),hm),1.1,.5,1),6,9,6.4));
-      for(const s of[-1,1])head.add(at(sc(new T3.Mesh(new T3.SphereGeometry(2.4,10,8),hm),.6,1.6,.8),s*11.4,3,2))}
-    else{const hm=std(0xffc81f,{roughness:.28}),hd=std(0xe6a800,{roughness:.4});
-      head.add(at(new T3.Mesh(new T3.SphereGeometry(12.9,16,8,0,TAU,Math.PI*.38,.2),std(C.hair,{roughness:.7})),0,0,0));
-      head.add(at(new T3.Mesh(new T3.SphereGeometry(14,30,16,0,TAU,0,Math.PI/2),hm),0,3.4,0));
-      const brim=L([[.01,0],[16.5,0],[17.2,.8],[16.5,1.6],[.01,1.6]],hm,32);brim.position.set(0,3,1.8);sc(brim,1,1,1.08);head.add(brim);
-      head.add(at(new T3.Mesh(new T3.BoxGeometry(3.4,3,26),hd),0,16.6,0));
-      head.add(rx(at(new T3.Mesh(new T3.CircleGeometry(3.6,20),std(0xffffff,{roughness:.5})),0,10.6,11.2),-.75))}
+      head.add(rz(at(BX(3.6,.75,1,hairM),s*4.8,asian?5.2:5.9,10.7),s*(asian?.05:.14)))}
+    const smile=rz(at(new T3.Mesh(new T3.TorusGeometry(2.8,.65,8,20,Math.PI),std(0xc0444f)),0,-4.6,11.3),Math.PI);head.add(smile);
+    const frown=at(new T3.Mesh(new T3.TorusGeometry(2.2,.6,8,20,Math.PI),std(0xa03a44)),0,-6.6,11.2);head.add(frown);
+    /* langt hår */
+    head.add(at(new T3.Mesh(new T3.SphereGeometry(13.1,28,14,0,TAU,0,Math.PI*.47),hairM),0,.3,-.5));
+    head.add(at(sc(SP(12.2,hairM,24,18),1.06,1.75,.72),0,-8.5,-5.4));
+    for(const s of[-1,1]){const st=rz(at(caps(3.4,19,hairM,14),s*11.3,-9,2.2),s*.08);head.add(st);head.add(at(sc(SP(3.4,hairM,12,10),1,1,1),s*10.4,2.6,5))}
+    if(asian){head.add(at(new T3.Mesh(new T3.SphereGeometry(13.35,28,6,Math.PI/2-1.05,2.1,Math.PI*.2,Math.PI*.16),hairM),0,.4,0))}
+    else{if(rich){head.add(rz(at(sc(SP(7,hairM,18,12),1.55,.55,1),-3.5,9.2,6.2),.25));head.add(rz(at(sc(SP(4.6,hairM,14,10),1.2,.5,1),6.4,8.6,6.6),-.3))}else head.add(rz(at(sc(SP(5,hairM,16,10),1.8,.45,.9),-2,5.2,9.4),.15));
+      const fr=std(0x3a2140,{roughness:.3,metalness:.3});
+      for(const s of[-1,1]){head.add(at(new T3.Mesh(new T3.TorusGeometry(3.9,.5,8,28),fr),s*4.7,1,13.2));head.add(at(BX(.7,.7,11,fr),s*11.4,1.8,8))}
+      head.add(at(BX(2.4,.6,.6,fr),0,1.6,13.4));
+      for(const s of[-1,1])head.add(at(new T3.Mesh(new T3.CircleGeometry(3.6,24),std(0xcfe8ff,{transparent:true,opacity:.18,roughness:.05,metalness:.2})),s*4.7,1,13.1))}
+    if(!rich){const hm=std(0xffc81f,{roughness:.28}),hd=std(0xe6a800,{roughness:.4});
+      head.add(at(new T3.Mesh(new T3.SphereGeometry(14,30,16,0,TAU,0,Math.PI/2),hm),0,4.2,0));
+      const brim=L([[.01,0],[16.5,0],[17.2,.8],[16.5,1.6],[.01,1.6]],hm,32);brim.position.set(0,3.8,1.8);sc(brim,1,1,1.08);head.add(brim);
+      head.add(at(BX(3.4,3,26,hd),0,17.4,0));head.add(rx(at(new T3.Mesh(new T3.CircleGeometry(3.6,20),std(0xffffff,{roughness:.5})),0,11.4,11.2),-.75))}
+    else{head.add(rz(at(new T3.Mesh(new T3.TorusGeometry(10.5,1,8,30,Math.PI),std(0xff8cc6,{roughness:.4})),0,4,1),0))}
     g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
     g.userData={body,arms,legs,eyes,smile,frown,head,rich};return g}
   let player=null,ghost=null;
@@ -884,9 +894,10 @@ function make3D(){
   function emit(x,y,z,col,size,vx,vy,vz,life,add=true,g=600){const p=parts[pi++%parts.length];p.s.visible=true;p.s.material.color.set(col);p.s.material.blending=add?T3.AdditiveBlending:T3.NormalBlending;p.s.material.opacity=1;p.s.position.set(x,y,z);p.s.scale.set(size,size,1);Object.assign(p,{vx,vy,vz,life,max:life,size,g})}
   function burst(x,y,cols,n,spd,size=16,add=true){for(let i=0;i<n;i++){const a=RR()*TAU,b=RR()*TAU,v=spd*(.4+RR()*.8);emit(x,y,20,cols[i%cols.length],size*(.6+RR()*.8),Math.cos(a)*v,Math.sin(a)*v*.8+spd*.4,Math.sin(b)*v*.5,.5+RR()*.5,add)}}
 
+  function rebuildPlayer(){if(player){scene.remove(player);scene.remove(ghost)}
+    player=makePlayer(bg==='rich',girl);player.scale.setScalar(1.3);ghost=player.clone(true);scene.add(player,ghost)}
   function rebuild(){
-    if(player){scene.remove(player);scene.remove(ghost)}
-    player=makePlayer(bg==='rich');player.scale.setScalar(1.3);ghost=player.clone(true);scene.add(player,ghost);
+    rebuildPlayer();
     buildPlats();buildSigns();buildItems();
   }
   function land(){if(state!=='play'&&state!=='card'&&state!=='menu')return;const y=Yw(pl.y);for(let i=0;i<6;i++)emit(X(pl.x)+(RR()-.5)*20,y+4,10,0xfff3d6,14+RR()*10,(RR()-.5)*120,30+RR()*40,(RR()-.5)*40,.45,false,-40)}
@@ -901,6 +912,7 @@ function make3D(){
 
   const v3=new T3.Vector3();
   function render(dt){
+    if(state!=='play')dt=0; /* alt står stille uden for selve spillet */
     T+=dt;const t=Math.max(0,Math.min(1,-camY/(-TOP+H*.2)));
     const yc=Yw(camY+H/2);
     /* himmel og lys efter højden (tiden i livet) */
@@ -963,11 +975,14 @@ function make3D(){
   }
   function resize(){const vw=innerWidth,vh=innerHeight;renderer.setSize(vw,vh,false);cv.style.width=vw+'px';cv.style.height=vh+'px';
     cam.aspect=vw/vh;H=Math.max(380,Math.round(1290*vh/vw));D=(H/2)/Math.tan(T3.MathUtils.degToRad(cam.fov)/2);cam.far=D+16000;cam.updateProjectionMatrix();scene.fog.near=D+500;scene.fog.far=D+6500}
-  return {rebuild,land,cp,pick,render,resize,refreshSigns,renderer,scene,cam};
+  return {rebuild,rebuildPlayer,land,cp,pick,render,resize,refreshSigns,renderer,scene,cam};
 }
 
 $('btnDraw').onclick=()=>drawCard(Math.random()<.5?'poor':'rich');
-$('btnStart').onclick=()=>{state='play';show(null)};
+$('btnStart').onclick=()=>{state='play';pl.vy=-jumpV();pl.squash=1;show(null)};
+for(const b of document.querySelectorAll('#pick .pk'))b.onclick=()=>{girl=+b.dataset.g;try{localStorage.setItem('mst-girl',girl)}catch(e){}markPick();R3&&R3.rebuildPlayer()};
+function markPick(){for(const b of document.querySelectorAll('#pick .pk')){const on=+b.dataset.g===girl;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}}
+markPick();
 function pauseGame(){if(state!=='play')return;state='pause';input={l:0,r:0};touches.clear();show('pause');setTimeout(()=>$('btnResume').focus(),50)}
 function resumeGame(){if(state!=='pause')return;state='play';show(null)}
 $('btnPause').onclick=e=>{e.currentTarget.blur();pauseGame()};
@@ -993,7 +1008,7 @@ else{
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(state==='menu')R3.rebuild()});
   let last=performance.now();
   const loop=now=>{const dt=Math.max(0,Math.min(.033,(now-last)/1000));last=now;
-    if(state!=='sit'&&state!=='end'&&state!=='pause')update(dt);
+    if(state==='play')update(dt);
     sideUi();R3.render(dt);requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
 }
