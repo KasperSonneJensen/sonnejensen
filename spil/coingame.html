@@ -69,8 +69,8 @@ button.rst.pz svg{background:linear-gradient(#9b86ff,#5b3fe0)}
 #pause .panel{max-width:440px;text-align:center}
 #pause .alt{margin-top:10px}
 #pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px;font:800 14px/1.2 Nunito,sans-serif;color:#6a6390}
-#pick .pk{width:auto;min-height:40px;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:8px;border-radius:999px;background:#f3f0fb;border:2px solid #e4ddfb;font:800 15px/1.1 Nunito,sans-serif;color:#231d3d}
-#pick .pk i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 0 #0004}
+#pick .pk{width:auto;min-width:150px;min-height:0;padding:8px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:20px;background:#f3f0fb;border:2px solid #e4ddfb;font:800 15px/1.1 Nunito,sans-serif;color:#231d3d}
+#pick .pk img{width:clamp(64px,13vh,104px);height:clamp(64px,13vh,104px);border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffffff,#e4dcff);box-shadow:inset 0 -4px 0 #0001}
 #pick .pk.on{background:#fff6dc;border-color:#ffb02e;box-shadow:0 3px 0 #f0a020}
 .qr{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px;border-radius:16px;background:#f3f0fb;border:2px solid #e4ddfb}
 .qr svg{width:96px;height:96px;flex:none;border-radius:8px;background:#fff}
@@ -298,7 +298,7 @@ button:focus-visible{outline:3px solid #6c4cf5;outline-offset:3px}
 
 <div id="card" class="ov"><div class="panel">
   <div id="lifecard"></div>
-  <div id="pick"><span>Vælg din figur:</span><button class="pk" data-g="0" aria-pressed="false"><i style="background:#5b3420"></i>Langt brunt hår og briller</button><button class="pk" data-g="1" aria-pressed="false"><i style="background:#141118"></i>Langt sort hår</button></div>
+  <div id="pick"><span>Vælg din figur:</span><button class="pk" data-g="0" aria-pressed="false"><img alt=""><span>Langt brunt hår og briller</span></button><button class="pk" data-g="1" aria-pressed="false"><img alt=""><span>Langt sort hår</span></button></div>
   <button class="go" id="btnStart">Start livet</button>
 </div></div>
 
@@ -765,18 +765,19 @@ function make3D(){
   sign2050.position.set(0,-TOP+190,-60);scene.add(sign2050);
 
   /* --- spiller --- */
-  function makePlayer(rich,girl){
+  function makePlayer(rich,girl,neutral=false){
     const g=new T3.Group(),body=new T3.Group();g.add(body);
     const L=(pts,m,seg=28)=>new T3.Mesh(new T3.LatheGeometry(pts.map(p=>new T3.Vector2(p[0],p[1])),seg),m);
     const caps=(r,len,m,seg=20)=>{const p=[];for(let i=0;i<=8;i++){const a=-Math.PI/2+i/8*Math.PI/2;p.push([Math.cos(a)*r,-len/2+Math.sin(a)*r])}for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;p.push([Math.cos(a)*r,len/2+Math.sin(a)*r])}p[0][0]=.01;p[p.length-1][0]=.01;return L(p,m,seg)};
     const sc=(m,x,y,z)=>{m.scale.set(x,y,z);return m},at=(m,x,y,z)=>{m.position.set(x,y,z);return m},rx=(m,a)=>{m.rotation.x=a;return m},rz=(m,a)=>{m.rotation.z=a;return m};
     const SP=(r,m,w=16,h=12)=>new T3.Mesh(new T3.SphereGeometry(r,w,h),m),BX=(a,b,c,m)=>new T3.Mesh(new T3.BoxGeometry(a,b,c),m);
-    const asian=girl===1;
+    const asian=girl===1,fancy=rich&&!neutral;if(neutral)rich=true;
     const skin=std(asian?0xe7b98c:0xf7d2b8,{roughness:.55}),blush=std(0xff8fa3,{roughness:.9,transparent:true,opacity:.45});
     const white=std(0xffffff,{roughness:.3}),ink=std(0x1b1626,{roughness:.25});
     const hairM=std(asian?0x141118:0x5b3420,{roughness:.38,metalness:.05});
     const C=rich?(asian?{legs:0x1c1a22,shoe:0x15131a,top:0x7a1f3d,lap:0x5a142c,skirt:0x18171e,bag:0xf3ede2,acc:0xe9c35a,hand:null}:{legs:0x2a2a38,shoe:0x15131a,top:0x23305f,lap:0x1a254d,skirt:0x3b3f5c,bag:0xf29bb8,acc:0xff8cc6,hand:null})
       :(asian?{legs:0x6b6a48,shoe:0x2a2420,top:0x2f5a46,vest:0xc6dd1e,helmet:0xf2f2f0,ridge:0xff7a1f,hand:0x8a8f96}:{legs:0x35588c,shoe:0x6b4123,top:0x6f7a8a,vest:0xff5e00,helmet:0xffc81f,ridge:0xe6a800,hand:0xd9ad52});
+    if(neutral)C.top=asian?0x8fd3c4:0xc9b6f2;
     const mLegs=std(C.legs,{roughness:rich?.5:.75}),mShoe=std(C.shoe,{roughness:rich?.15:.6,metalness:rich?.35:0}),mTop=std(C.top,{roughness:rich?.42:.85}),mHand=rich?skin:std(C.hand,{roughness:.8});
     /* ben */
     const legs=[];for(const s of[-1,1]){const p=new T3.Group();p.position.set(s*4.8,22,0);
@@ -791,6 +792,7 @@ function make3D(){
     body.add(at(new T3.Mesh(new T3.CylinderGeometry(3.3,3.6,5,16),skin),0,49.5,0));
     if(rich){
       /* blazer, bluse, perlekæde, nederdel, håndtaske */
+      if(fancy){
       const bl=new T3.Shape();bl.moveTo(-4.4,0);bl.lineTo(4.4,0);bl.lineTo(0,-12);bl.lineTo(-4.4,0);
       body.add(at(new T3.Mesh(new T3.ShapeGeometry(bl),white),0,47.4,9.3));
       for(const s of[-1,1]){const lap=new T3.Shape();lap.moveTo(0,0);lap.lineTo(s*5.2,0);lap.lineTo(s*1,-14);lap.lineTo(0,-12.5);
@@ -799,6 +801,7 @@ function make3D(){
       const pk=new T3.Shape();pk.moveTo(-2.2,0);pk.lineTo(2.2,0);pk.lineTo(.6,3.2);pk.lineTo(-.4,2);pk.lineTo(-1.5,3.3);pk.lineTo(-2.2,0);
       const pkm=at(new T3.Mesh(new T3.ShapeGeometry(pk),std(0xff8cc6,{side:T3.DoubleSide})),-6.2,39.4,10.2);pkm.rotation.y=-.35;body.add(pkm);
       for(const y of[30,34.5])body.add(at(SP(1,std(0xe9c35a,{metalness:.9,roughness:.2}),10,8),1.6,y,9.6));
+      }
       body.add(L([[.01,11.8],[13.2,11.8],[13.6,12.5],[11.6,19],[9.8,24.5],[.01,24.5]],std(C.skirt,{roughness:.6}),24));
     }else{
       /* hættetrøje, refleksvest, værktøjsbælte */
@@ -818,7 +821,7 @@ function make3D(){
       else{p.add(at(caps(3.1,5,mTop),0,-11.5,0))}
       p.add(at(sc(SP(3.5,mHand,14,10),1,1.05,1),0,-17.4,0));
       body.add(p);arms.push(p)}
-    if(rich){const bag=new T3.Group();const bm=std(C.bag,{roughness:.4});
+    if(fancy){const bag=new T3.Group();const bm=std(C.bag,{roughness:.4});
       bag.add(at(sc(SP(6,bm,18,12),1.25,.9,.55),0,-7,0));bag.add(rx(at(new T3.Mesh(new T3.TorusGeometry(3.4,.6,8,18,Math.PI),std(0xc9a64a,{metalness:.9,roughness:.2})),0,-1.5,0),0));
       bag.add(at(BX(2.4,1.6,.8,std(0xe9c35a,{metalness:.9,roughness:.2})),0,-5,3.2));bag.position.set(0,-19,1);arms[1].add(bag)}
     else{const ham=new T3.Group();ham.add(at(new T3.Mesh(new T3.CylinderGeometry(.9,.9,11,8),std(0xc98a4a)),0,-3,0));ham.add(at(BX(6,2.4,2.4,std(0x9aa3ad,{metalness:.8,roughness:.3})),1.2,3,0));ham.position.set(10.8,19.5,1.5);ham.rotation.z=.25;body.add(ham)}
@@ -826,14 +829,14 @@ function make3D(){
     const head=new T3.Group();head.position.y=62.5;body.add(head);
     head.add(sc(SP(12.4,skin,32,24),1,.98,.98));
     for(const s of[-1,1]){head.add(at(sc(SP(2.8,skin,12,10),.55,1,.8),s*12,-.8,0));head.add(at(SP(2.3,blush,10,8),s*6.8,-3.8,9.9))}
-    head.add(at(sc(SP(1.5,std(0xe9a888,{roughness:.6}),12,10),1,.85,1),0,-1.6,12.3));
+    head.add(at(sc(SP(asian?1.25:1.5,std(asian?0xdba47a:0xe9a888,{roughness:.6}),12,10),1,asian?.7:.85,asian?.8:1),0,-1.8,12.2));
     const eyes=[];for(const s of[-1,1]){const e=new T3.Group();e.position.set(s*4.7,1,10.7);
-      e.add(sc(SP(3.1,white,16,12),asian?1.08:1,asian?.86:1.2,.55));
-      e.add(at(sc(SP(2.1,std(asian?0x2b1a12:0x4f7a3a,{roughness:.2}),14,10),1,asian?.95:1.1,.5),0,-.3,1));
+      e.add(sc(SP(3.1,white,16,12),asian?1.14:1,asian?.82:1.2,.55));
+      e.add(at(sc(SP(2.1,std(asian?0x2b1a12:0x4f7a3a,{roughness:.2}),14,10),1,asian?.88:1.1,.5),0,asian?-.25:-.3,1));
       e.add(at(sc(SP(1.15,ink,10,8),1,1.1,.5),0,-.3,1.6));
       e.add(at(SP(.5,std(0xffffff,{emissive:0xffffff}),8,6),.6,.4,2));
-      const lash=rz(at(BX(2.6,.7,.8,ink),s*2.2,asian?2.1:2.9,1.2),s*-.35);e.add(lash);
-      if(asian)e.rotation.z=s*.12;
+      if(asian){e.add(at(sc(SP(3.4,skin,16,10),1.2,.42,.6),0,2.35,.35));e.add(rz(at(sc(new T3.Mesh(new T3.TorusGeometry(3.4,.3,6,20,Math.PI*.8),ink),1.04,.5,1),0,1.05,1.6),Math.PI*.1));e.rotation.z=s*.12}
+      else e.add(rz(at(BX(2.6,.7,.8,ink),s*2.2,2.9,1.2),s*-.35));
       head.add(e);eyes.push(e);
       head.add(rz(at(BX(3.6,.75,1,hairM),s*4.8,asian?5.2:5.9,10.7),s*(asian?.05:.14)))}
     const smile=rz(at(new T3.Mesh(new T3.TorusGeometry(2.8,.65,8,20,Math.PI),std(0xc0444f)),0,-4.6,11.3),Math.PI);head.add(smile);
@@ -842,9 +845,9 @@ function make3D(){
     head.add(at(new T3.Mesh(new T3.SphereGeometry(13.1,28,14,0,TAU,0,Math.PI*.47),hairM),0,.3,-.5));
     if(asian){
       head.add(at(sc(SP(12.2,hairM,24,18),1.04,2.35,.66),0,-15,-5.6));
-      for(const s of[-1,1]){head.add(rz(at(caps(3.2,30,hairM,14),s*11.2,-15,1.6),s*.03));head.add(at(sc(SP(3.3,hairM,12,10),1,1,1),s*10.4,2.6,5))}
+      for(const s of[-1,1]){head.add(rz(at(caps(3.2,30,hairM,14),s*11.4,-14,1.4),s*.03));head.add(at(sc(SP(3,hairM,12,10),.7,1.4,.9),s*11,1.5,3.6))}
       head.add(at(new T3.Mesh(new T3.SphereGeometry(13.35,28,6,Math.PI/2-1.05,2.1,Math.PI*.2,Math.PI*.16),hairM),0,.4,0));
-      if(rich){head.add(rz(at(BX(5,1.4,1.4,std(C.acc,{metalness:.9,roughness:.2})),7.6,7.4,8.8),-.5));for(const s of[-1,1])head.add(at(SP(1.1,std(C.acc,{metalness:.9,roughness:.2}),10,8),s*12.4,-4,1))}
+      if(fancy){head.add(rz(at(BX(5,1.4,1.4,std(C.acc,{metalness:.9,roughness:.2})),7.6,7.4,8.8),-.5));for(const s of[-1,1])head.add(at(SP(1.1,std(C.acc,{metalness:.9,roughness:.2}),10,8),s*12.4,-4,1))}
     }else{
       const hiM=std(0x8a5532,{roughness:.4});
       head.add(at(sc(SP(12.2,hairM,24,18),1.08,1.3,.74),0,-6,-5.2));
@@ -859,9 +862,9 @@ function make3D(){
       head.add(at(new T3.Mesh(new T3.SphereGeometry(14,30,16,0,TAU,0,Math.PI/2),hm),0,4.2,0));
       const brim=L([[.01,0],[16.5,0],[17.2,.8],[16.5,1.6],[.01,1.6]],hm,32);brim.position.set(0,3.8,1.8);sc(brim,1,1,1.08);head.add(brim);
       head.add(at(BX(3.4,3,26,hd),0,17.4,0));head.add(rx(at(new T3.Mesh(new T3.CircleGeometry(3.6,20),std(0xffffff,{roughness:.5})),0,11.4,11.2),-.75))}
-    else if(!asian){head.add(rz(at(new T3.Mesh(new T3.TorusGeometry(10.5,1,8,30,Math.PI),std(C.acc,{roughness:.4})),0,4,1),0))}
+    else if(!asian&&fancy){head.add(rz(at(new T3.Mesh(new T3.TorusGeometry(10.5,1,8,30,Math.PI),std(C.acc,{roughness:.4})),0,4,1),0))}
     g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-    if(asian){body.scale.set(.96,.96,.96);head.scale.x=.96}else body.scale.set(1,1.03,1);
+    if(asian){body.scale.set(.96,.96,.96);head.scale.set(.99,.96,1)}else body.scale.set(1,1.03,1);
     g.userData={body,arms,legs,eyes,smile,frown,head,rich,bs:body.scale.clone()};return g}
   let player=null,ghost=null;
   const blob=new T3.Mesh(new T3.CircleGeometry(18,20),new T3.MeshBasicMaterial({map:glowTex,color:0x000000,transparent:true,opacity:.35,depthWrite:false}));blob.rotation.x=-Math.PI/2;scene.add(blob);
@@ -1007,7 +1010,13 @@ function make3D(){
   }
   function resize(){const vw=innerWidth,vh=innerHeight;renderer.setSize(vw,vh,false);cv.style.width=vw+'px';cv.style.height=vh+'px';
     cam.aspect=vw/vh;H=Math.max(380,Math.round(1290*vh/vw));D=(H/2)/Math.tan(T3.MathUtils.degToRad(cam.fov)/2);cam.far=D+16000;cam.updateProjectionMatrix();scene.fog.near=D+500;scene.fog.far=D+6500}
-  return {rebuild,rebuildPlayer,land,cp,pick,render,resize,refreshSigns,renderer,scene,cam};
+  function portraits(){const out=[],c=document.createElement('canvas');c.width=c.height=256;
+    const r=new T3.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});r.outputEncoding=T3.sRGBEncoding;r.setClearColor(0x000000,0);
+    for(const gi of[0,1]){const ps=new T3.Scene();ps.add(new T3.HemisphereLight(0xffffff,0x9a8070,.72));const d=new T3.DirectionalLight(0xfff2e0,.95);d.position.set(40,90,100);ps.add(d);const f=new T3.DirectionalLight(0xbcd4ff,.35);f.position.set(-70,30,50);ps.add(f);
+      const m=makePlayer(false,gi,true),u=m.userData;u.smile.visible=true;u.frown.visible=false;u.body.rotation.y=.2;ps.add(m);
+      const hy=62.5*u.bs.y,cm=new T3.PerspectiveCamera(30,1,1,1000);cm.position.set(8,hy+2,62);cm.lookAt(0,hy-2.5,0);r.render(ps,cm);out.push(c.toDataURL('image/png'))}
+    r.dispose();try{r.forceContextLoss()}catch(e){}return out}
+  return {portraits,rebuild,rebuildPlayer,land,cp,pick,render,resize,refreshSigns,renderer,scene,cam};
 }
 
 $('btnDraw').onclick=()=>drawCard(Math.random()<.5?'poor':'rich');
@@ -1035,6 +1044,7 @@ addEventListener('keydown',e=>{
 if(!window.THREE){$('menu').querySelector('.mbody').insertAdjacentHTML('beforeend','<p class="small" style="color:#c22a3a">3D-motoren kunne ikke hentes. Tjek internetforbindelsen og genindlæs siden.</p>')}
 else{
   R3=make3D();
+  try{const pts=R3.portraits();document.querySelectorAll('#pick .pk img').forEach((im,i)=>{im.src=pts[i]})}catch(e){}
   addEventListener('resize',()=>R3.resize());R3.resize();
   reset('poor');
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(state==='menu')R3.rebuild()});
