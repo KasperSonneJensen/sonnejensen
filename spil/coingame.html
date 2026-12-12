@@ -772,15 +772,17 @@ function make3D(){
     const sc=(m,x,y,z)=>{m.scale.set(x,y,z);return m},at=(m,x,y,z)=>{m.position.set(x,y,z);return m},rx=(m,a)=>{m.rotation.x=a;return m},rz=(m,a)=>{m.rotation.z=a;return m};
     const SP=(r,m,w=16,h=12)=>new T3.Mesh(new T3.SphereGeometry(r,w,h),m),BX=(a,b,c,m)=>new T3.Mesh(new T3.BoxGeometry(a,b,c),m);
     const asian=girl===1;
-    const skin=std(asian?0xf1caa2:0xf4c8a8,{roughness:.55}),blush=std(0xff8fa3,{roughness:.9,transparent:true,opacity:.45});
+    const skin=std(asian?0xe7b98c:0xf7d2b8,{roughness:.55}),blush=std(0xff8fa3,{roughness:.9,transparent:true,opacity:.45});
     const white=std(0xffffff,{roughness:.3}),ink=std(0x1b1626,{roughness:.25});
     const hairM=std(asian?0x141118:0x5b3420,{roughness:.38,metalness:.05});
-    const C=rich?{legs:0x2a2a38,shoe:0x15131a,top:0x23305f,hand:null}:{legs:0x35588c,shoe:0x6b4123,top:0x6f7a8a,hand:0xd9ad52};
+    const C=rich?(asian?{legs:0x1c1a22,shoe:0x15131a,top:0x7a1f3d,lap:0x5a142c,skirt:0x18171e,bag:0xf3ede2,acc:0xe9c35a,hand:null}:{legs:0x2a2a38,shoe:0x15131a,top:0x23305f,lap:0x1a254d,skirt:0x3b3f5c,bag:0xf29bb8,acc:0xff8cc6,hand:null})
+      :(asian?{legs:0x6b6a48,shoe:0x2a2420,top:0x2f5a46,vest:0xc6dd1e,helmet:0xf2f2f0,ridge:0xff7a1f,hand:0x8a8f96}:{legs:0x35588c,shoe:0x6b4123,top:0x6f7a8a,vest:0xff5e00,helmet:0xffc81f,ridge:0xe6a800,hand:0xd9ad52});
     const mLegs=std(C.legs,{roughness:rich?.5:.75}),mShoe=std(C.shoe,{roughness:rich?.15:.6,metalness:rich?.35:0}),mTop=std(C.top,{roughness:rich?.42:.85}),mHand=rich?skin:std(C.hand,{roughness:.8});
     /* ben */
     const legs=[];for(const s of[-1,1]){const p=new T3.Group();p.position.set(s*4.8,22,0);
       p.add(at(caps(rich?3.7:4.3,12,mLegs),0,-8,0));
-      if(!rich)p.add(at(L([[.01,0],[5,0],[5,3],[.01,3]],std(0x2c4a78,{roughness:.8}),16),0,-15,0));
+      if(!rich&&!asian)p.add(at(L([[.01,0],[5,0],[5,3],[.01,3]],std(0x2c4a78,{roughness:.8}),16),0,-15,0));
+      if(!rich&&asian)p.add(at(BX(4,5,2.4,std(0x5a5a3c,{roughness:.8})),s*4.2,-7,0));
       if(rich){p.add(at(sc(SP(4.4,mShoe,18,12),1,.62,1.55),0,-19.2,2.2));p.add(at(BX(2,3.4,2,mShoe),0,-20.6,-3.4));p.add(at(BX(7,1,1.2,mShoe),0,-17.6,5))}
       else{p.add(at(sc(SP(5.2,mShoe,18,12),1,.72,1.6),0,-19,2.4));p.add(at(BX(9.4,1.4,14,std(0x3a2412,{roughness:.9})),0,-22.3,2.4));p.add(at(sc(SP(3.8,std(0x9a6a3a,{roughness:.5}),14,10),1,.65,1),0,-19.4,8.2))}
       body.add(p);legs.push(p)}
@@ -792,15 +794,15 @@ function make3D(){
       const bl=new T3.Shape();bl.moveTo(-4.4,0);bl.lineTo(4.4,0);bl.lineTo(0,-12);bl.lineTo(-4.4,0);
       body.add(at(new T3.Mesh(new T3.ShapeGeometry(bl),white),0,47.4,9.3));
       for(const s of[-1,1]){const lap=new T3.Shape();lap.moveTo(0,0);lap.lineTo(s*5.2,0);lap.lineTo(s*1,-14);lap.lineTo(0,-12.5);
-        const m=new T3.Mesh(new T3.ExtrudeGeometry(lap,{depth:1,bevelEnabled:false}),std(0x1a254d,{roughness:.35}));m.position.set(0,47.6,9);m.rotation.y=s*-.12;body.add(m)}
+        const m=new T3.Mesh(new T3.ExtrudeGeometry(lap,{depth:1,bevelEnabled:false}),std(C.lap,{roughness:.35}));m.position.set(0,47.6,9);m.rotation.y=s*-.12;body.add(m)}
       for(let i=0;i<9;i++){const a=-.9+i/8*1.8;body.add(at(SP(.75,std(0xfdf8ef,{roughness:.15,metalness:.2}),8,6),Math.sin(a)*3.4,47.3-Math.cos(a)*2.4,9.6))}
       const pk=new T3.Shape();pk.moveTo(-2.2,0);pk.lineTo(2.2,0);pk.lineTo(.6,3.2);pk.lineTo(-.4,2);pk.lineTo(-1.5,3.3);pk.lineTo(-2.2,0);
       const pkm=at(new T3.Mesh(new T3.ShapeGeometry(pk),std(0xff8cc6,{side:T3.DoubleSide})),-6.2,39.4,10.2);pkm.rotation.y=-.35;body.add(pkm);
       for(const y of[30,34.5])body.add(at(SP(1,std(0xe9c35a,{metalness:.9,roughness:.2}),10,8),1.6,y,9.6));
-      body.add(L([[.01,11.8],[13.2,11.8],[13.6,12.5],[11.6,19],[9.8,24.5],[.01,24.5]],std(0x3b3f5c,{roughness:.6}),24));
+      body.add(L([[.01,11.8],[13.2,11.8],[13.6,12.5],[11.6,19],[9.8,24.5],[.01,24.5]],std(C.skirt,{roughness:.6}),24));
     }else{
       /* hættetrøje, refleksvest, værktøjsbælte */
-      body.add(L([[.01,22.5],[10,22.5],[10.5,26],[10.4,30],[11.2,34],[11.9,39],[11.5,42.6],[9.6,45],[.01,45]],std(0xff5e00,{roughness:.5}),32));
+      body.add(L([[.01,22.5],[10,22.5],[10.5,26],[10.4,30],[11.2,34],[11.9,39],[11.5,42.6],[9.6,45],[.01,45]],std(C.vest,{roughness:.5}),32));
       const ref=std(0xdfe6f0,{metalness:.6,roughness:.25,emissive:0x8090a8,emissiveIntensity:.25});
       for(const y of[28,34])body.add(at(new T3.Mesh(new T3.CylinderGeometry(y>30?11.6:10.9,y>30?11.4:10.6,2.2,32,1,true),ref),0,y,0));
       for(const s of[-1,1])body.add(rz(at(BX(2,13,1,ref),s*4.2,39,10.2),s*.12));
@@ -816,7 +818,7 @@ function make3D(){
       else{p.add(at(caps(3.1,5,mTop),0,-11.5,0))}
       p.add(at(sc(SP(3.5,mHand,14,10),1,1.05,1),0,-17.4,0));
       body.add(p);arms.push(p)}
-    if(rich){const bag=new T3.Group();const bm=std(0xf29bb8,{roughness:.4});
+    if(rich){const bag=new T3.Group();const bm=std(C.bag,{roughness:.4});
       bag.add(at(sc(SP(6,bm,18,12),1.25,.9,.55),0,-7,0));bag.add(rx(at(new T3.Mesh(new T3.TorusGeometry(3.4,.6,8,18,Math.PI),std(0xc9a64a,{metalness:.9,roughness:.2})),0,-1.5,0),0));
       bag.add(at(BX(2.4,1.6,.8,std(0xe9c35a,{metalness:.9,roughness:.2})),0,-5,3.2));bag.position.set(0,-19,1);arms[1].add(bag)}
     else{const ham=new T3.Group();ham.add(at(new T3.Mesh(new T3.CylinderGeometry(.9,.9,11,8),std(0xc98a4a)),0,-3,0));ham.add(at(BX(6,2.4,2.4,std(0x9aa3ad,{metalness:.8,roughness:.3})),1.2,3,0));ham.position.set(10.8,19.5,1.5);ham.rotation.z=.25;body.add(ham)}
@@ -836,23 +838,31 @@ function make3D(){
       head.add(rz(at(BX(3.6,.75,1,hairM),s*4.8,asian?5.2:5.9,10.7),s*(asian?.05:.14)))}
     const smile=rz(at(new T3.Mesh(new T3.TorusGeometry(2.8,.65,8,20,Math.PI),std(0xc0444f)),0,-4.6,11.3),Math.PI);head.add(smile);
     const frown=at(new T3.Mesh(new T3.TorusGeometry(2.2,.6,8,20,Math.PI),std(0xa03a44)),0,-6.6,11.2);head.add(frown);
-    /* langt hår */
+    /* hår: bølget brunt hår ned over skuldrene / langt glat sort hår til taljen */
     head.add(at(new T3.Mesh(new T3.SphereGeometry(13.1,28,14,0,TAU,0,Math.PI*.47),hairM),0,.3,-.5));
-    head.add(at(sc(SP(12.2,hairM,24,18),1.06,1.75,.72),0,-8.5,-5.4));
-    for(const s of[-1,1]){const st=rz(at(caps(3.4,19,hairM,14),s*11.3,-9,2.2),s*.08);head.add(st);head.add(at(sc(SP(3.4,hairM,12,10),1,1,1),s*10.4,2.6,5))}
-    if(asian){head.add(at(new T3.Mesh(new T3.SphereGeometry(13.35,28,6,Math.PI/2-1.05,2.1,Math.PI*.2,Math.PI*.16),hairM),0,.4,0))}
-    else{if(rich){head.add(rz(at(sc(SP(7,hairM,18,12),1.55,.55,1),-3.5,9.2,6.2),.25));head.add(rz(at(sc(SP(4.6,hairM,14,10),1.2,.5,1),6.4,8.6,6.6),-.3))}else head.add(rz(at(sc(SP(5,hairM,16,10),1.8,.45,.9),-2,5.2,9.4),.15));
+    if(asian){
+      head.add(at(sc(SP(12.2,hairM,24,18),1.04,2.35,.66),0,-15,-5.6));
+      for(const s of[-1,1]){head.add(rz(at(caps(3.2,30,hairM,14),s*11.2,-15,1.6),s*.03));head.add(at(sc(SP(3.3,hairM,12,10),1,1,1),s*10.4,2.6,5))}
+      head.add(at(new T3.Mesh(new T3.SphereGeometry(13.35,28,6,Math.PI/2-1.05,2.1,Math.PI*.2,Math.PI*.16),hairM),0,.4,0));
+      if(rich){head.add(rz(at(BX(5,1.4,1.4,std(C.acc,{metalness:.9,roughness:.2})),7.6,7.4,8.8),-.5));for(const s of[-1,1])head.add(at(SP(1.1,std(C.acc,{metalness:.9,roughness:.2}),10,8),s*12.4,-4,1))}
+    }else{
+      const hiM=std(0x8a5532,{roughness:.4});
+      head.add(at(sc(SP(12.2,hairM,24,18),1.08,1.3,.74),0,-6,-5.2));
+      for(const s of[-1,1])for(let i=0;i<6;i++){const r=3.7-i*.18;head.add(at(SP(r,i%2?hiM:hairM,12,10),s*(10.6+Math.sin(i*1.4)*1.5),-1-i*4,3.2+i*.5))}
+      for(let i=0;i<5;i++){head.add(at(SP(.45,std(0xc57a52,{roughness:.9}),6,5),(i%2?1:-1)*(5.4+(i>>1)*1.3),-2.4-(i%3)*.8,11.1))}
+      if(rich){head.add(rz(at(sc(SP(7,hairM,18,12),1.55,.55,1),-3.5,9.2,6.2),.25));head.add(rz(at(sc(SP(4.6,hairM,14,10),1.2,.5,1),6.4,8.6,6.6),-.3))}else head.add(rz(at(sc(SP(5,hairM,16,10),1.8,.45,.9),-2,5.2,9.4),.15));
       const fr=std(0x3a2140,{roughness:.3,metalness:.3});
       for(const s of[-1,1]){head.add(at(new T3.Mesh(new T3.TorusGeometry(3.9,.5,8,28),fr),s*4.7,1,13.2));head.add(at(BX(.7,.7,11,fr),s*11.4,1.8,8))}
       head.add(at(BX(2.4,.6,.6,fr),0,1.6,13.4));
       for(const s of[-1,1])head.add(at(new T3.Mesh(new T3.CircleGeometry(3.6,24),std(0xcfe8ff,{transparent:true,opacity:.18,roughness:.05,metalness:.2})),s*4.7,1,13.1))}
-    if(!rich){const hm=std(0xffc81f,{roughness:.28}),hd=std(0xe6a800,{roughness:.4});
+    if(!rich){const hm=std(C.helmet,{roughness:.28}),hd=std(C.ridge,{roughness:.4});
       head.add(at(new T3.Mesh(new T3.SphereGeometry(14,30,16,0,TAU,0,Math.PI/2),hm),0,4.2,0));
       const brim=L([[.01,0],[16.5,0],[17.2,.8],[16.5,1.6],[.01,1.6]],hm,32);brim.position.set(0,3.8,1.8);sc(brim,1,1,1.08);head.add(brim);
       head.add(at(BX(3.4,3,26,hd),0,17.4,0));head.add(rx(at(new T3.Mesh(new T3.CircleGeometry(3.6,20),std(0xffffff,{roughness:.5})),0,11.4,11.2),-.75))}
-    else{head.add(rz(at(new T3.Mesh(new T3.TorusGeometry(10.5,1,8,30,Math.PI),std(0xff8cc6,{roughness:.4})),0,4,1),0))}
+    else if(!asian){head.add(rz(at(new T3.Mesh(new T3.TorusGeometry(10.5,1,8,30,Math.PI),std(C.acc,{roughness:.4})),0,4,1),0))}
     g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-    g.userData={body,arms,legs,eyes,smile,frown,head,rich};return g}
+    if(asian){body.scale.set(.96,.96,.96);head.scale.x=.96}else body.scale.set(1,1.03,1);
+    g.userData={body,arms,legs,eyes,smile,frown,head,rich,bs:body.scale.clone()};return g}
   let player=null,ghost=null;
   const blob=new T3.Mesh(new T3.CircleGeometry(18,20),new T3.MeshBasicMaterial({map:glowTex,color:0x000000,transparent:true,opacity:.35,depthWrite:false}));blob.rotation.x=-Math.PI/2;scene.add(blob);
 
@@ -967,7 +977,7 @@ function make3D(){
     /* spilleren */
     if(player){const u=player.userData,s=pl.squash,body=u.body;
       const px=X(pl.x),py=Yw(pl.y);player.position.set(px,py,0);
-      body.scale.set(1+s*.22,1-s*.22+Math.max(0,-pl.vy)/9000,1+s*.22);
+      body.scale.set((1+s*.22)*u.bs.x,(1-s*.22+Math.max(0,-pl.vy)/9000)*u.bs.y,(1+s*.22)*u.bs.z);
       body.rotation.y+=((pl.face>0?.55:-.55)-body.rotation.y)*Math.min(1,dt*10);
       body.rotation.z+=(-pl.vx/4200-body.rotation.z)*Math.min(1,dt*8);
       const up=pl.vy<0?Math.min(1,-pl.vy/600):0,k12=Math.min(1,dt*12);
