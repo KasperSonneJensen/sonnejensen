@@ -92,6 +92,14 @@ button.rst.pz svg{background:linear-gradient(#9b86ff,#5b3fe0)}
 @media (pointer:coarse) and (orientation:portrait){#rot{display:flex}}
 html,body{-webkit-touch-callout:none}
 
+#endPanel>.rcol{grid-column:2;grid-row:1/span 6;display:flex;flex-direction:column}
+.rcol #btnNew{margin-top:8px}
+.cons{margin:2px 0 10px;padding:10px 12px;border-radius:16px;background:#f6f3ff;box-shadow:inset 0 0 0 2px #ece6fb;font:700 13px/1.35 Nunito,sans-serif;color:#3a3358}
+.cons>b,.help>b{display:block;font:800 14px/1.2 'Baloo 2',sans-serif;color:#6c4cf5;margin-bottom:4px}
+.cons table{width:100%;border-collapse:collapse}.cons th{font:800 12px Nunito,sans-serif;color:#7d76a0;text-align:left;padding:2px 4px}
+.cons td{padding:3px 4px;border-top:1px solid #e6e0fa}.cons td+td{font-weight:900;color:#231d3d}.cons small{display:block;margin-top:4px;color:#8f88b0;font-size:11px}
+.help{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:10px 12px;border-radius:16px;background:#eaf9f2;box-shadow:inset 0 0 0 2px #cdeee0}
+.help>b{width:100%;color:#1f7a57}.help span{font:800 12px/1.2 Nunito,sans-serif;padding:5px 9px;border-radius:999px;background:#fff;color:#1f5e47;box-shadow:0 1px 0 #0001}
 #tl .me{position:absolute;left:-3px;width:20px;height:20px;margin-bottom:-10px;border-radius:50%;background:#231d3d;border:3px solid #fff;box-shadow:0 2px 8px #0005}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -453,7 +461,7 @@ const SIT=[
    {t:'Tag et fritidsjob for at få egne penge',fx:{P:10,T:5},c:'Du får erfaring og ekstra lommepenge – og har stadig tid til lektier.'},
    {t:'Fokusér på skolen',fx:{U:10},c:'Dine forældre betaler for privat lektiehjælp. Dine karakterer stiger.'},
    {t:'Brug tiden på fritid og venner',fx:{T:10},c:'Du har det sjovt og trives. Dine forældre sørger for resten.'}]},
-  fact:'Social ulighed handler ikke kun om penge. Det handler også om forskelle i uddannelse, levevilkår og sundhed.'},
+  fact:'Social ulighed betyder, at der er forskel på menneskers muligheder og vilkår i samfundet – fx økonomi, uddannelse, levevilkår og sundhed.'},
  {age:'16 år',title:'Computeren går i stykker',
   poor:{text:'Din gamle computer går i stykker lige før terminsprøven. Der er ikke råd til en ny.',opts:[
    {t:'Arbejd ekstra og spar op',fx:{P:-5,U:-5,T:-5},c:'Efter to måneder har du råd til en brugt computer. Men du er kommet bagud i skolen.'},
@@ -463,7 +471,7 @@ const SIT=[
    {t:'Køb en ny for dine sparepenge',fx:{P:-10},c:'Du køber en ny computer dagen efter. Intet problem.'},
    {t:'Spørg dine forældre om hjælp',fx:{U:5},c:'Dine forældre køber en endnu bedre computer end den gamle.'},
    {t:'Lån din fars computer',fx:{},c:'Han har en ekstra. Du mærker næsten ikke problemet.'}]},
-  fact:'Social arv: Børns muligheder hænger ofte sammen med forældrenes økonomi, uddannelse og opvækst.'},
+  fact:'Social arv: Forældrenes økonomi, uddannelse og vaner påvirker, hvilke muligheder deres børn får – fx fritidsaktiviteter, hjælp og støtte.'},
  {age:'17 år',title:'Efter 9. klasse',
   poor:{text:'Du skal vælge, hvad du vil efter folkeskolen. Dine venner skal i gymnasiet, men din familie mangler stadig penge.',opts:[
    {t:'Erhvervsuddannelse – hurtigere i arbejde',fx:{P:10,U:10},c:'Du får elevløn og lærer et fag. Det giver dig sikkerhed.'},
@@ -473,7 +481,7 @@ const SIT=[
    {t:'Erhvervsuddannelse – hurtigere i arbejde',fx:{P:10,U:10},c:'Du får elevløn og lærer et fag. Det giver dig sikkerhed.'},
    {t:'Gymnasiet',fx:{U:20},c:'Dine forældre hjælper med lektierne. Gymnasiet går godt.'},
    {t:'Drop uddannelse og arbejd fuldtid',fx:{P:10,U:-10,T:-5},c:'Dine forældre er skuffede. Men du kan altid starte igen – de har råd til at hjælpe dig.'}]},
-  fact:'Unge, hvis forældre har en lang uddannelse, tager oftere selv en lang uddannelse.'},
+  fact:'Man kan godt bryde den sociale arv ved at vælge en anden vej end sine forældre. I Danmark hjælper gratis uddannelse og SU med at give mere lige muligheder.'},
  {age:'19 år',title:'Du bliver syg',
   poor:{text:'Du bliver syg og kan hverken arbejde eller gå i skole i to måneder.',opts:[
    {t:'Gå på arbejde alligevel – I har brug for pengene',fx:{P:5,S:-15},c:'Du tjener penge, men bliver mere syg.'},
@@ -483,7 +491,7 @@ const SIT=[
    {t:'Arbejd hjemmefra alligevel',fx:{P:5,S:-5},c:'Du kan arbejde lidt fra sofaen. Det går nogenlunde.'},
    {t:'Bliv hjemme og bliv rask',fx:{S:15},c:'Dine forældre betaler dine regninger, mens du er syg. Du kommer dig hurtigt.'},
    {t:'Betal for privat behandling',fx:{P:-10,S:15},c:'Du kommer hurtigere til, fordi du kan betale.'}]},
-  fact:'I Danmark betaler skatten for læge og hospital. I USA skal mange selv betale – eller have en dyr forsikring.'},
+  fact:'I Danmark er læge og hospital gratis, fordi det betales over skatten. I USA skal mange selv betale for en sundhedsforsikring for at få hjælp, når de bliver syge.'},
  {age:'20 år',title:'Flyt hjemmefra',
   poor:{text:'Du vil gerne flytte hjemmefra, men boligerne i byen er dyre.',opts:[
    {t:'Lej et billigt værelse langt fra byen',fx:{P:-5,T:-5},c:'Det er billigt, men du bruger lang tid på transport hver dag.'},
@@ -493,7 +501,7 @@ const SIT=[
    {t:'Lej et værelse',fx:{P:-5,T:5},c:'Du får dit eget sted og klarer dig fint.'},
    {t:'Bo hjemme lidt endnu og spar op',fx:{P:15},c:'Du sparer mange penge op.'},
    {t:'Lad dine forældre købe en lejlighed til dig',fx:{P:10,T:10},c:'Du bor billigt midt i byen – og lejligheden stiger i værdi.'}]},
-  fact:'Relativ fattigdom betyder, at man har langt færre penge end de fleste andre i samfundet. Det måles ofte ud fra medianindkomsten.'},
+  fact:'Relativ fattigdom betyder, at man har langt færre penge end de fleste andre – under halvdelen af medianindkomsten. Omkring 3,8 % af danskerne er relativt fattige.'},
  {age:'21 år',title:'Uddannelse eller løn?',
   poor:{text:'Du kan læse videre på en videregående uddannelse. Du får SU, men det er ikke mange penge.',opts:[
    {t:'Tag et fuldtidsjob i stedet',fx:{P:15,U:-5},c:'Du får en fast løn nu, men dine muligheder senere bliver færre.'},
@@ -503,27 +511,27 @@ const SIT=[
    {t:'Tag et fuldtidsjob i stedet',fx:{P:15,U:-5},c:'Du får en fast løn nu, men dine muligheder senere bliver færre.'},
    {t:'Læs videre med SU',fx:{U:20},c:'Med SU og hjælp fra dine forældre kan du koncentrere dig om studiet.'},
    {t:'Rejs jorden rundt et år',fx:{P:-5,T:15},c:'Dine forældre betaler det meste. Du får oplevelser for livet.'}]},
-  fact:'SU er en del af den danske velfærdsmodel. Uddannelse er gratis, og man får støtte, så flere kan tage en uddannelse.'},
- {age:'2045 · 35 år',title:'Robotterne kommer',
-  poor:{text:'Robotter og AI overtager mange job. Din arbejdsplads skal spare, og dit job er i fare.',opts:[
+  fact:'I Danmark kan unge få SU. I USA kan en videregående uddannelse koste mange penge – derfor har unge fra fattige familier dér sværere ved at få en lang uddannelse.'},
+ {age:'2045 · 35 år',title:'Kunstig intelligens på jobbet',
+  poor:{text:'Kunstig intelligens og robotter overtager mange opgaver. De nye job kræver mere uddannelse – og dit job er i fare.',opts:[
    {t:'Tag en ny uddannelse i teknologi',fx:{P:-15,U:15,T:-5},c:'Det er dyrt og hårdt at starte forfra – men du får et job, der passer til fremtiden.'},
    {t:'Bliv og håb på det bedste',fx:{P:-20,T:-10},c:'Du bliver fyret. Uden opsparing bliver det meget svært.'},
    {t:'Start din egen virksomhed',fx:{P:-10,T:5},c:'Det er svært uden penge at starte med – men du prøver.'}]},
-  rich:{text:'Robotter og AI overtager mange job. Din arbejdsplads skal spare, og dit job er i fare.',opts:[
+  rich:{text:'Kunstig intelligens og robotter overtager mange opgaver. De nye job kræver mere uddannelse – og dit job er i fare.',opts:[
    {t:'Tag en ny uddannelse i teknologi',fx:{P:-5,U:15},c:'Du har råd til at tage en pause og lære noget nyt.'},
    {t:'Bliv og håb på det bedste',fx:{P:-10},c:'Du bliver fyret – men din opsparing redder dig.'},
    {t:'Start din egen virksomhed',fx:{P:20,T:5},c:'Med startpenge fra familien går det godt.'}]},
-  fact:'I fremtidens samfund kan ny teknologi gøre uligheden større. Dem med uddannelse og penge har lettest ved at omstille sig.'},
- {age:'2050 · 40 år',title:'Dit barns fremtid',
-  poor:{text:'Du har fået et barn – og der er valg. Hvilket samfund stemmer du for?',opts:[
-   {t:'Lav skat og mere privat velfærd – som i USA',fx:{P:5,T:-10},c:'Du betaler mindre i skat, men skal selv betale for mere – fx sundhed og uddannelse til dit barn.'},
-   {t:'Gratis skole, sundhed og SU til alle',fx:{U:5,T:15},c:'Dit barn får de samme muligheder som andre børn.'},
-   {t:'Mere hjælp til de fattigste familier',fx:{P:10,T:10},c:'Din familie får lidt mere luft i økonomien.'}]},
-  rich:{text:'Du har fået et barn – og der er valg. Hvilket samfund stemmer du for?',opts:[
-   {t:'Lav skat og mere privat velfærd – som i USA',fx:{P:15},c:'Du betaler mindre i skat og har råd til privatskole. Men mange andre børn får dårligere muligheder.'},
-   {t:'Gratis skole, sundhed og SU til alle',fx:{P:-5,T:10},c:'Du betaler mere i skat, men alle børn får en fair chance.'},
-   {t:'Mere hjælp til de fattigste familier',fx:{P:-10,T:5},c:'Du betaler lidt mere, og uligheden bliver mindre.'}]},
-  fact:'Den universelle velfærdsmodel (Danmark, Sverige, Norge) giver alle ret til hjælp. Den skal mindske uligheden – men koster høj skat.'}
+  fact:'I fremtiden kommer der nye job inden for teknologi og kunstig intelligens, mens nogle gamle forsvinder. Får nogle bedre uddannelse og flere muligheder end andre, kan forskellen mellem rig og fattig blive større.'},
+ {age:'2050 · 40 år',title:'Hvilken velfærdsmodel vil du have?',
+  poor:{text:'Du har fået et barn – og der er valg. Hvilken slags samfund stemmer du for?',opts:[
+   {t:'Den residuale model (som i USA): lav skat – man klarer sig mest selv',fx:{P:5,S:-5,T:-10},c:'Du betaler mindre i skat, men skal selv betale for fx sundhedsforsikring og uddannelse til dit barn.'},
+   {t:'Den universelle model (som i Danmark): gratis skole, læge og SU til alle',fx:{U:5,S:5,T:15},c:'Dit barn får de samme muligheder som andre børn – uanset hvor mange penge du har.'},
+   {t:'Den selektive model (som i Tyskland): hjælp via arbejde og forsikringer',fx:{P:5,T:5},c:'Så længe du har arbejde, er du godt dækket. Mister du jobbet, får du mindre hjælp.'}]},
+  rich:{text:'Du har fået et barn – og der er valg. Hvilken slags samfund stemmer du for?',opts:[
+   {t:'Den residuale model (som i USA): lav skat – man klarer sig mest selv',fx:{P:15},c:'Du sparer skat og har råd til privat sygeforsikring og privatskole. Men mange andre børn får dårligere muligheder.'},
+   {t:'Den universelle model (som i Danmark): gratis skole, læge og SU til alle',fx:{P:-5,T:10},c:'Du betaler mere i skat, men alle børn får en fair chance.'},
+   {t:'Den selektive model (som i Tyskland): hjælp via arbejde og forsikringer',fx:{P:5,T:5},c:'Du er godt dækket gennem dit arbejde og din forsikring.'}]},
+  fact:'Gini-indekset måler økonomisk ulighed fra 0 (alle har lige meget) til 100 (én har alt). Danmark ligger på 30,2 (Danmarks Statistik, 2025) og USA på ca. 49 (US Census, 2024).'}
 ];
 
 /* ---------- Ikoner (SVG) til HUD ---------- */
@@ -667,6 +675,10 @@ function finalOf(b){
 }
 const level=s=>Math.round((s.P+s.U+s.S+s.T)/4);
 
+function consTable(a,b,na,nb){
+  const life=s=>Math.round(74+s.S*.08+s.P*.04),risk=s=>s.P<25&&s.T<45?'Høj':(s.P<45||s.T<45)?'Middel':'Lav',lvl=v=>v>=70?'God':v>=45?'Middel':'Svag';
+  const rows=[['Forventet levealder',x=>life(x)+' år'],['Sundhed',x=>lvl(x.S)],['Uddannelse',x=>lvl(x.U)],['Økonomisk tryghed',x=>lvl(x.P)],['Risiko for social udsathed',risk]];
+  return `<div class="cons"><b>Konsekvenser af social ulighed</b><table><tr><th></th><th>${na}</th><th>${nb}</th></tr>${rows.map(([n,f])=>`<tr><td>${n}</td><td>${f(a)}</td><td>${f(b)}</td></tr>`).join('')}</table><small>Spillets egen beregning ud fra dine værdier.</small></div>`}
 function openEnd(){
   state='end';
   const other=bg==='poor'?'rich':'poor',me=stats,them=finalOf(other),a=level(me),b=level(them),d=Math.abs(a-b);
@@ -684,10 +696,12 @@ function openEnd(){
       <div>${themName}<i><b style="width:${b}%;background:#c9a23a">${b}</b></i></div>
     </div>
     <p>${msg}</p>
-    <ol class="recap">${choices.map((j,i)=>`<li>${SIT[i].title}: ${SIT[i][bg].opts[j].t}</li>`).join('')}</ol>
+    ${consTable(me,them,bg==='poor'?'Dig':'Dig',other==='poor'?'Født med få penge':'Født med mange penge')}
+    <div class="rcol"><ol class="recap">${choices.map((j,i)=>`<li>${SIT[i].title}: ${SIT[i][bg].opts[j].t}</li>`).join('')}</ol>
+    <div class="help"><b>Hvad kan vi gøre?</b><span>Bedre adgang til uddannelse</span><span>Hjælp til økonomisk udsatte</span><span>Flere muligheder på arbejdsmarkedet</span><span>Lige adgang til sundhed</span><span>Offentlig og privat støtte</span></div>
     <div class="q">Snak om det: Var det dine valg eller din start, der betød mest for din fremtid?</div>
     <button class="go" id="btnSwap">Spil igen med modsat start</button>
-    <button class="alt" id="btnNew">Træk et nyt livskort</button>`;
+    <button class="alt" id="btnNew">Træk et nyt livskort</button></div>`;
   $('btnSwap').onclick=()=>drawCard(other);
   $('btnNew').onclick=()=>drawCard(Math.random()<.5?'poor':'rich');
   show('end');setTimeout(()=>$('btnSwap').focus(),50);
